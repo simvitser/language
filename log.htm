@@ -1,0 +1,136 @@
+<body style="background:#202020; color:#bbbbbb;"><pre>[parser.c  ] [51  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s: +   = x if   while ( x^33 ) x x y x y
+
+[parser.c  ] [163 ] [tokenizeSyntax             ] [15:10:02] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:    = x if   while ( x^33 ) x x y x y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [163 ] [tokenizeSyntax             ] [15:10:02] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  x if   while ( x^33 ) x x y x y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
+[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [x]
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  if   while ( x^33 ) x x y x y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
+[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [if]
+[parser.c  ] [148 ] [tokenizeWord               ] [15:10:02] [   OK] ->  parsed as system word if
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:    while ( x^33 ) x x y x y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
+[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [while]
+[parser.c  ] [148 ] [tokenizeWord               ] [15:10:02] [   OK] ->  parsed as system word while
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  ( x^33 ) x x y x y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [163 ] [tokenizeSyntax             ] [15:10:02] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  x^33 ) x x y x y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
+[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [x]
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s: ^33 ) x x y x y
+
+[parser.c  ] [163 ] [tokenizeSyntax             ] [15:10:02] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s: 33 ) x x y x y
+
+[parser.c  ] [182 ] [tokenizeDigits             ] [15:10:02] [ INFO] ->  tokenizeDigits
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  ) x x y x y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [163 ] [tokenizeSyntax             ] [15:10:02] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  x x y x y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
+[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [x]
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  x y x y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
+[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [x]
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  y x y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
+[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [y]
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  x y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
+[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [x]
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  y
+
+[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
+[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
+[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [y]
+[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s: 
+
+names: 2
+0 - [x] len = 1
+1 - [y] len = 1
+
+n_tokens: 15
+token = {
+    type = syntax
+    data = 0
+}
+token = {
+    type = syntax
+    data = 7
+}
+token = {
+    type = var
+    data = 0
+}
+token = {
+    type = syntax
+    data = 9
+}
+token = {
+    type = syntax
+    data = 10
+}
+token = {
+    type = syntax
+    data = 5
+}
+token = {
+    type = var
+    data = 0
+}
+token = {
+    type = syntax
+    data = 4
+}
+token = {
+    type = const
+    data = 33
+}
+token = {
+    type = syntax
+    data = 6
+}
+token = {
+    type = var
+    data = 0
+}
+token = {
+    type = var
+    data = 0
+}
+token = {
+    type = var
+    data = 1
+}
+token = {
+    type = var
+    data = 0
+}
+token = {
+    type = var
+    data = 1
+}
+[parser.c  ] [39  ] [parseString                ] [15:10:02] [   OK] ->  Success tokenizing, n_tokens = 15
