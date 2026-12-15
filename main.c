@@ -2,11 +2,34 @@
 
 #include "parser.h"
 #include "log.h"
+#include "common.h"
 
 
-int main() {
+int main(const int argc, const char *argv[]) {
     logInit("log.htm");
 
-    int er = parseString("+   = x if   while ( x^33 ) x x y x y");
-    printf("er = %d\n", er);
+    const char *filename = "program.txt";
+    if (argc >= 2) filename = argv[1];
+
+    FILE *file = fopen("lang.asm", "w");
+    if (!file) {
+        printfError("Can't open a file\n");
+        return 1;
+    }
+
+    char *buffer = NULL;
+    ssize_t er = readFileToBuffer(filename, &buffer);
+    if (er == -1) {
+        printfError("Can't open a program file\n");
+        return 1;
+    }
+
+    er = parseString(
+        // "var x; var y; x = 5.1 * 3.4; in y; out y + 4 * 4.3; x = (x + 2)^ 2 / (x + 5) + 6; y = 10 + 4;;; if (1 + 2 + 3 * 4 + 4 + 5   ) {x = 4; x = 6; y = 6 + 7;}; x = 5;",
+        buffer,
+        file
+    );
+    printf("er = %zd\n", er);
+
+    free(buffer);
 }

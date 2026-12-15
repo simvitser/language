@@ -10,7 +10,7 @@
 
 typedef union {
     syntax_t synt;
-    long value;
+    double value;
     size_t var;
 } treeElement_t;
 
@@ -33,10 +33,7 @@ typedef struct _node_t node_t;
 void fprintTreeElement(FILE *file, const node_t *node);
 #define printTreeElement(node) fprintTreeElement(stdout, node)
 
-void treeDestroy(node_t *node);
-
-void setVar(char var, double value);
-double getVar(char var);
+void treeDump(node_t *node);
 
 node_t* NewNode(nodeType_t type, treeElement_t data, node_t *left, node_t *right);
 node_t NewNodeStatic(nodeType_t type, treeElement_t data, node_t *left, node_t *right);
@@ -58,6 +55,10 @@ node_t NewNodeStatic(nodeType_t type, treeElement_t data, node_t *left, node_t *
 #define    _LB()            NEW_SYNTAX(SYNTAX_LB,     NULL,   NULL)
 #define    _RB()            NEW_SYNTAX(SYNTAX_RB,     NULL,   NULL)
 #define   _END()            NEW_SYNTAX(SYNTAX_RB,     NULL,   NULL)
+
+#define  IS_CONST(node) ((node)->type == NODE_TYPE_CONST)
+#define    IS_VAR(node) ((node)->type == NODE_TYPE_VAR)
+#define IS_SYNTAX(node) ((node)->type == NODE_TYPE_SYNTAX)
 
 #define READ_CMP_AND_NEW_NODE(func, _FUNC) if (!strcmp(name, func)) return _FUNC(readNodeBrackets(buffer, pos));
 

@@ -1,0 +1,34 @@
+PUSH 10
+PUSH 20
+ADD
+PUSH 30
+ADD
+PUSH 40
+ADD
+POP [3]
+CALL func0
+CALL func4
+CALL func0
+HLT
+
+:func0
+PUSH 5
+POP [1]
+PUSH 6
+POP [2]
+PUSH [1]
+PUSH [2]
+ADD
+OUT
+RET
+
+:func4
+PUSH 4
+POP [1]
+PUSH 6
+POP [2]
+PUSH [1]
+PUSH [2]
+ADD
+OUT
+RET

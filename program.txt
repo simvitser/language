@@ -1,0 +1,41 @@
+var a;
+var b;
+var c;
+
+in a;
+in b;
+in c;
+
+var d;
+d = b^2 - 4 * a * c;
+
+out 6767;
+out d;
+out 6767;
+
+if (d > 2 - 2) {
+
+    d = d^(1/2);
+
+    var x1;
+    var x2;
+
+
+    x1 = (-1 * b - d) / (2 * a);
+    x2 = (-1 * b + d) / (2 * a);
+
+    out 92229;
+    out x1;
+    out x2;
+};
+
+if (d < 0) {
+    out 90009;
+};
+
+if (d == 0) {
+    out 91119;
+    out (-1 * b) / 2 / a;
+};
+
+out 777;

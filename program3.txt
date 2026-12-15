@@ -1,0 +1,19 @@
+def fun1() {
+    x = 5;
+    y = 6;
+    out x + y;
+    return;
+};
+
+z = 10 + 20 + 30 + 40;
+
+def fun2() {
+    x = 4;
+    y = 6;
+    out x + y;
+    return;
+};
+
+call fun1();
+call fun2();
+call fun1();

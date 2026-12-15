@@ -1,136 +1,962 @@
-<body style="background:#202020; color:#bbbbbb;"><pre>[parser.c  ] [51  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s: +   = x if   while ( x^33 ) x x y x y
+<body style="background:#202020; color:#bbbbbb;"><pre>[parser.c  ] [155 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: def fun1() {
+    x = 5;
+    y = 6;
+    o
 
-[parser.c  ] [163 ] [tokenizeSyntax             ] [15:10:02] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:    = x if   while ( x^33 ) x x y x y
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [def], len = 3
+[parser.c  ] [236 ] [tokenizeWord               ] [13:50:12] [   OK] ->  parsed as system word def
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  fun1() {
+    x = 5;
+    y = 6;
+    out 
 
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [163 ] [tokenizeSyntax             ] [15:10:02] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  x if   while ( x^33 ) x x y x y
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [fun1], len = 4
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: () {
+    x = 5;
+    y = 6;
+    out x + y
 
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
-[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [x]
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  if   while ( x^33 ) x x y x y
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ) {
+    x = 5;
+    y = 6;
+    out x + y;
 
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
-[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [if]
-[parser.c  ] [148 ] [tokenizeWord               ] [15:10:02] [   OK] ->  parsed as system word if
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:    while ( x^33 ) x x y x y
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  {
+    x = 5;
+    y = 6;
+    out x + y;
 
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
-[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [while]
-[parser.c  ] [148 ] [tokenizeWord               ] [15:10:02] [   OK] ->  parsed as system word while
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  ( x^33 ) x x y x y
 
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [163 ] [tokenizeSyntax             ] [15:10:02] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  x^33 ) x x y x y
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+    x = 5;
+    y = 6;
+    out x + y;
+  
 
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
-[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [x]
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s: ^33 ) x x y x y
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [x], len = 1
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  = 5;
+    y = 6;
+    out x + y;
+    retu
 
-[parser.c  ] [163 ] [tokenizeSyntax             ] [15:10:02] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s: 33 ) x x y x y
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  5;
+    y = 6;
+    out x + y;
+    return
 
-[parser.c  ] [182 ] [tokenizeDigits             ] [15:10:02] [ INFO] ->  tokenizeDigits
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  ) x x y x y
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [270 ] [tokenizeDigits             ] [13:50:12] [ INFO] ->  tokenizeDigits
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+    y = 6;
+    out x + y;
+    return;
 
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [163 ] [tokenizeSyntax             ] [15:10:02] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  x x y x y
 
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
-[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [x]
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  x y x y
-
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
-[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [x]
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  y x y
-
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
-[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [y]
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  x y
-
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
-[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [x]
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s:  y
-
-[parser.c  ] [112 ] [clearSpaces                ] [15:10:02] [ INFO] ->  clearSpaces
-[parser.c  ] [133 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  tokenizeWord
-[parser.c  ] [144 ] [tokenizeWord               ] [15:10:02] [ INFO] ->  now word: [y]
-[parser.c  ] [69  ] [tokenizeString             ] [15:10:02] [ INFO] ->  now s: 
-
-names: 2
-0 - [x] len = 1
-1 - [y] len = 1
-
-n_tokens: 15
-token = {
-    type = syntax
-    data = 0
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+    y = 6;
+    out x + y;
+    return;
 }
-token = {
-    type = syntax
-    data = 7
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [y], len = 1
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  = 6;
+    out x + y;
+    return;
+};
+
+z =
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  6;
+    out x + y;
+    return;
+};
+
+z = 1
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [270 ] [tokenizeDigits             ] [13:50:12] [ INFO] ->  tokenizeDigits
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+    out x + y;
+    return;
+};
+
+z = 10 
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+    out x + y;
+    return;
+};
+
+z = 10 +
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [out], len = 3
+[parser.c  ] [236 ] [tokenizeWord               ] [13:50:12] [   OK] ->  parsed as system word out
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  x + y;
+    return;
+};
+
+z = 10 + 20 + 30
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [x], len = 1
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  + y;
+    return;
+};
+
+z = 10 + 20 + 30 +
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  y;
+    return;
+};
+
+z = 10 + 20 + 30 + 4
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [y], len = 1
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+    return;
+};
+
+z = 10 + 20 + 30 + 40;
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+    return;
+};
+
+z = 10 + 20 + 30 + 40;
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [return], len = 6
+[parser.c  ] [236 ] [tokenizeWord               ] [13:50:12] [   OK] ->  parsed as system word return
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+};
+
+z = 10 + 20 + 30 + 40;
+
+def fun2()
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+};
+
+z = 10 + 20 + 30 + 40;
+
+def fun2() 
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+
+z = 10 + 20 + 30 + 40;
+
+def fun2() {
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+
+z = 10 + 20 + 30 + 40;
+
+def fun2() {
+ 
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [z], len = 1
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  = 10 + 20 + 30 + 40;
+
+def fun2() {
+    
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  10 + 20 + 30 + 40;
+
+def fun2() {
+    x 
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [270 ] [tokenizeDigits             ] [13:50:12] [ INFO] ->  tokenizeDigits
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  + 20 + 30 + 40;
+
+def fun2() {
+    x = 4
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  20 + 30 + 40;
+
+def fun2() {
+    x = 4;
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [270 ] [tokenizeDigits             ] [13:50:12] [ INFO] ->  tokenizeDigits
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  + 30 + 40;
+
+def fun2() {
+    x = 4;
+   
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  30 + 40;
+
+def fun2() {
+    x = 4;
+    y
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [270 ] [tokenizeDigits             ] [13:50:12] [ INFO] ->  tokenizeDigits
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  + 40;
+
+def fun2() {
+    x = 4;
+    y = 
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  40;
+
+def fun2() {
+    x = 4;
+    y = 6;
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [270 ] [tokenizeDigits             ] [13:50:12] [ INFO] ->  tokenizeDigits
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+
+def fun2() {
+    x = 4;
+    y = 6;
+  
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+
+def fun2() {
+    x = 4;
+    y = 6;
+   
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [def], len = 3
+[parser.c  ] [236 ] [tokenizeWord               ] [13:50:12] [   OK] ->  parsed as system word def
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  fun2() {
+    x = 4;
+    y = 6;
+    out 
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [fun2], len = 4
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: () {
+    x = 4;
+    y = 6;
+    out x + y
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ) {
+    x = 4;
+    y = 6;
+    out x + y;
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  {
+    x = 4;
+    y = 6;
+    out x + y;
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+    x = 4;
+    y = 6;
+    out x + y;
+  
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [x], len = 1
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  = 4;
+    y = 6;
+    out x + y;
+    retu
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  4;
+    y = 6;
+    out x + y;
+    return
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [270 ] [tokenizeDigits             ] [13:50:12] [ INFO] ->  tokenizeDigits
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+    y = 6;
+    out x + y;
+    return;
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+    y = 6;
+    out x + y;
+    return;
 }
-token = {
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [y], len = 1
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  = 6;
+    out x + y;
+    return;
+};
+
+cal
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  6;
+    out x + y;
+    return;
+};
+
+call 
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [270 ] [tokenizeDigits             ] [13:50:12] [ INFO] ->  tokenizeDigits
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+    out x + y;
+    return;
+};
+
+call fu
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+    out x + y;
+    return;
+};
+
+call fun
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [out], len = 3
+[parser.c  ] [236 ] [tokenizeWord               ] [13:50:12] [   OK] ->  parsed as system word out
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  x + y;
+    return;
+};
+
+call fun1();
+cal
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [x], len = 1
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  + y;
+    return;
+};
+
+call fun1();
+call 
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  y;
+    return;
+};
+
+call fun1();
+call fu
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [y], len = 1
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+    return;
+};
+
+call fun1();
+call fun2
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+    return;
+};
+
+call fun1();
+call fun2(
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [return], len = 6
+[parser.c  ] [236 ] [tokenizeWord               ] [13:50:12] [   OK] ->  parsed as system word return
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+};
+
+call fun1();
+call fun2();
+call fun
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+};
+
+call fun1();
+call fun2();
+call fun1
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+
+call fun1();
+call fun2();
+call fun1()
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+
+call fun1();
+call fun2();
+call fun1();
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [call], len = 4
+[parser.c  ] [236 ] [tokenizeWord               ] [13:50:12] [   OK] ->  parsed as system word call
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  fun1();
+call fun2();
+call fun1();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [fun1], len = 4
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ();
+call fun2();
+call fun1();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: );
+call fun2();
+call fun1();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+call fun2();
+call fun1();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+call fun2();
+call fun1();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [call], len = 4
+[parser.c  ] [236 ] [tokenizeWord               ] [13:50:12] [   OK] ->  parsed as system word call
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  fun2();
+call fun1();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [fun2], len = 4
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ();
+call fun1();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: );
+call fun1();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+call fun1();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+call fun1();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [call], len = 4
+[parser.c  ] [236 ] [tokenizeWord               ] [13:50:12] [   OK] ->  parsed as system word call
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s:  fun1();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [221 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  tokenizeWord
+[parser.c  ] [232 ] [tokenizeWord               ] [13:50:12] [ INFO] ->  now word: [fun1], len = 4
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ();
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: );
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: ;
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+[parser.c  ] [251 ] [tokenizeSyntax             ] [13:50:12] [ INFO] ->  tokenizeSyntax
+[parser.c  ] [174 ] [tokenizeString             ] [13:50:12] [ INFO] ->  now s: 
+
+
+
+[parser.c  ] [200 ] [clearSpaces                ] [13:50:12] [ INFO] ->  clearSpaces
+Parsed s: def fun1() {
+    x = 5;
+    y = 6;
+    out x + y;
+    return;
+};
+
+z = 10 + 20 + 30 + 40;
+
+def fun2() {
+    x = 4;
+    y = 6;
+    out x + y;
+    return;
+};
+
+call fun1();
+call fun2();
+call fun1();
+
+
+names: 5
+0 - [fun1] len = 4
+1 - [x] len = 1
+2 - [y] len = 1
+3 - [z] len = 1
+4 - [fun2] len = 4
+
+n_tokens: 69
+token[0] = {
+    type = syntax
+    data = def[22]
+}
+token[1] = {
     type = var
-    data = 0
+    data = fun1[var_0]
 }
-token = {
+token[2] = {
     type = syntax
-    data = 9
+    data = ([11]
 }
-token = {
+token[3] = {
     type = syntax
-    data = 10
+    data = )[12]
 }
-token = {
+token[4] = {
     type = syntax
-    data = 5
+    data = {[13]
 }
-token = {
+token[5] = {
     type = var
-    data = 0
+    data = x[var_1]
 }
-token = {
+token[6] = {
     type = syntax
-    data = 4
+    data = =[15]
 }
-token = {
+token[7] = {
     type = const
-    data = 33
+    data = 0
 }
-token = {
+token[8] = {
     type = syntax
-    data = 6
+    data = ;[16]
 }
-token = {
+token[9] = {
     type = var
+    data = y[var_2]
+}
+token[10] = {
+    type = syntax
+    data = =[15]
+}
+token[11] = {
+    type = const
     data = 0
 }
-token = {
+token[12] = {
+    type = syntax
+    data = ;[16]
+}
+token[13] = {
+    type = syntax
+    data = out[19]
+}
+token[14] = {
     type = var
+    data = x[var_1]
+}
+token[15] = {
+    type = syntax
+    data = +[0]
+}
+token[16] = {
+    type = var
+    data = y[var_2]
+}
+token[17] = {
+    type = syntax
+    data = ;[16]
+}
+token[18] = {
+    type = syntax
+    data = return[24]
+}
+token[19] = {
+    type = syntax
+    data = ;[16]
+}
+token[20] = {
+    type = syntax
+    data = }[14]
+}
+token[21] = {
+    type = syntax
+    data = ;[16]
+}
+token[22] = {
+    type = var
+    data = z[var_3]
+}
+token[23] = {
+    type = syntax
+    data = =[15]
+}
+token[24] = {
+    type = const
     data = 0
 }
-token = {
-    type = var
-    data = 1
+token[25] = {
+    type = syntax
+    data = +[0]
 }
-token = {
-    type = var
+token[26] = {
+    type = const
     data = 0
 }
-token = {
-    type = var
-    data = 1
+token[27] = {
+    type = syntax
+    data = +[0]
 }
-[parser.c  ] [39  ] [parseString                ] [15:10:02] [   OK] ->  Success tokenizing, n_tokens = 15
+token[28] = {
+    type = const
+    data = 0
+}
+token[29] = {
+    type = syntax
+    data = +[0]
+}
+token[30] = {
+    type = const
+    data = 0
+}
+token[31] = {
+    type = syntax
+    data = ;[16]
+}
+token[32] = {
+    type = syntax
+    data = def[22]
+}
+token[33] = {
+    type = var
+    data = fun2[var_4]
+}
+token[34] = {
+    type = syntax
+    data = ([11]
+}
+token[35] = {
+    type = syntax
+    data = )[12]
+}
+token[36] = {
+    type = syntax
+    data = {[13]
+}
+token[37] = {
+    type = var
+    data = x[var_1]
+}
+token[38] = {
+    type = syntax
+    data = =[15]
+}
+token[39] = {
+    type = const
+    data = 0
+}
+token[40] = {
+    type = syntax
+    data = ;[16]
+}
+token[41] = {
+    type = var
+    data = y[var_2]
+}
+token[42] = {
+    type = syntax
+    data = =[15]
+}
+token[43] = {
+    type = const
+    data = 0
+}
+token[44] = {
+    type = syntax
+    data = ;[16]
+}
+token[45] = {
+    type = syntax
+    data = out[19]
+}
+token[46] = {
+    type = var
+    data = x[var_1]
+}
+token[47] = {
+    type = syntax
+    data = +[0]
+}
+token[48] = {
+    type = var
+    data = y[var_2]
+}
+token[49] = {
+    type = syntax
+    data = ;[16]
+}
+token[50] = {
+    type = syntax
+    data = return[24]
+}
+token[51] = {
+    type = syntax
+    data = ;[16]
+}
+token[52] = {
+    type = syntax
+    data = }[14]
+}
+token[53] = {
+    type = syntax
+    data = ;[16]
+}
+token[54] = {
+    type = syntax
+    data = call[23]
+}
+token[55] = {
+    type = var
+    data = fun1[var_0]
+}
+token[56] = {
+    type = syntax
+    data = ([11]
+}
+token[57] = {
+    type = syntax
+    data = )[12]
+}
+token[58] = {
+    type = syntax
+    data = ;[16]
+}
+token[59] = {
+    type = syntax
+    data = call[23]
+}
+token[60] = {
+    type = var
+    data = fun2[var_4]
+}
+token[61] = {
+    type = syntax
+    data = ([11]
+}
+token[62] = {
+    type = syntax
+    data = )[12]
+}
+token[63] = {
+    type = syntax
+    data = ;[16]
+}
+token[64] = {
+    type = syntax
+    data = call[23]
+}
+token[65] = {
+    type = var
+    data = fun1[var_0]
+}
+token[66] = {
+    type = syntax
+    data = ([11]
+}
+token[67] = {
+    type = syntax
+    data = )[12]
+}
+token[68] = {
+    type = syntax
+    data = ;[16]
+}
+[parser.c  ] [115 ] [parseString                ] [13:50:12] [   OK] ->  Success tokenizing, n_tokens = 69
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 1
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 2
+[parser.c  ] [706 ] [getRet                     ] [13:50:12] [ INFO] ->  Try to parse ret from pos 5
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 5
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 6
+[parser.c  ] [706 ] [getRet                     ] [13:50:12] [ INFO] ->  Try to parse ret from pos 9
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 9
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 10
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 14
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 15
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 16
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 17
+[parser.c  ] [706 ] [getRet                     ] [13:50:12] [ INFO] ->  Try to parse ret from pos 18
+[parser.c  ] [714 ] [getRet                     ] [13:50:12] [   OK] ->  parsed ret from pos 19
+[parser.c  ] [706 ] [getRet                     ] [13:50:12] [ INFO] ->  Try to parse ret from pos 20
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 20
+[parser.c  ] [706 ] [getRet                     ] [13:50:12] [ INFO] ->  Try to parse ret from pos 22
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 22
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 23
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 33
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 34
+[parser.c  ] [706 ] [getRet                     ] [13:50:12] [ INFO] ->  Try to parse ret from pos 37
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 37
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 38
+[parser.c  ] [706 ] [getRet                     ] [13:50:12] [ INFO] ->  Try to parse ret from pos 41
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 41
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 42
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 46
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 47
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 48
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 49
+[parser.c  ] [706 ] [getRet                     ] [13:50:12] [ INFO] ->  Try to parse ret from pos 50
+[parser.c  ] [714 ] [getRet                     ] [13:50:12] [   OK] ->  parsed ret from pos 51
+[parser.c  ] [706 ] [getRet                     ] [13:50:12] [ INFO] ->  Try to parse ret from pos 52
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 52
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 55
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 56
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 60
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 61
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 65
+[parser.c  ] [1033] [getVar                     ] [13:50:12] [   OK] ->  parsed var from pos 66
+[parser.c  ] [706 ] [getRet                     ] [13:50:12] [ INFO] ->  Try to parse ret from pos 69
+[parser.c  ] [1028] [getVar                     ] [13:50:12] [ INFO] ->  Try to parse var from pos 69
+[tree.c    ] [21  ] [treeDump                   ] [13:50:12] [ INFO] ->  --TREE-DUMP--
+[tree.c    ] [40  ] [treeDump                   ] [13:50:12] [ INFO] ->  <img height=400 src="gr0.png">
+[tree.c    ] [44  ] [treeDump                   ] [13:50:12] [ INFO] ->  --END-TREE-DUMP--
+[tree.c    ] [21  ] [treeDump                   ] [13:50:12] [ INFO] ->  --TREE-DUMP--
+[tree.c    ] [40  ] [treeDump                   ] [13:50:12] [ INFO] ->  <img height=400 src="gr1.png">
+[tree.c    ] [44  ] [treeDump                   ] [13:50:12] [ INFO] ->  --END-TREE-DUMP--
+[tree.c    ] [21  ] [treeDump                   ] [13:50:12] [ INFO] ->  --TREE-DUMP--
+[tree.c    ] [40  ] [treeDump                   ] [13:50:12] [ INFO] ->  <img height=400 src="gr2.png">
+[tree.c    ] [44  ] [treeDump                   ] [13:50:12] [ INFO] ->  --END-TREE-DUMP--
+[parser.c  ] [126 ] [parseString                ] [13:50:12] [   OK] ->  Success parsing
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db160]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db2a0]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db560]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db600]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db6a0]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db740]
+[parser.c  ] [135 ] [parseString                ] [13:50:12] [   OK] ->  Successful asm
+[parser.c  ] [1207] [func2asm                   ] [13:50:12] [ INFO] ->  start func2asm[0x5636a03daec0]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03dafc0]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db040]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db0e0]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db120]
+[parser.c  ] [145 ] [parseString                ] [13:50:12] [   OK] ->  Successful asm func named fun1
+[parser.c  ] [1207] [func2asm                   ] [13:50:12] [ INFO] ->  start func2asm[0x5636a03db2c0]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db3c0]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db440]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db4e0]
+[parser.c  ] [1040] [op2asm                     ] [13:50:12] [ INFO] ->  start op2asm[0x5636a03db520]
+[parser.c  ] [145 ] [parseString                ] [13:50:12] [   OK] ->  Successful asm func named fun2

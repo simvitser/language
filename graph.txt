@@ -1,0 +1,41 @@
+digraph {
+splines=line
+V0x5636a03db2c0[shape=Mrecord]
+V0x5636a03db2c0[label="def", shape="circle", style="filled", color="#808000", fillcolor="#FFFFC0"]
+V0x5636a03db2c0 -> NULL0x5636a03db2c0[color="white"]
+NULL0x5636a03db2c0[color="white", label=""]
+V0x5636a03db2c0 -> V0x5636a03db3c0
+V0x5636a03db3c0[label=";", shape="circle", style="filled", color="#808000", fillcolor="#FFFFC0"]
+V0x5636a03db3c0 -> V0x5636a03db380
+V0x5636a03db380[label="=", shape="circle", style="filled", color="#808000", fillcolor="#FFFFC0"]
+V0x5636a03db380 -> V0x5636a03db360
+V0x5636a03db360[label="x[var_1]", shape="Mrecord", style="filled", color="#800080", fillcolor="#FFC0FF"]
+V0x5636a03db380 -> V0x5636a03db3a0
+V0x5636a03db3a0[label="4", shape="octagon", style="filled", color="#008080", fillcolor="#C0FFFF"]
+V0x5636a03db3c0 -> V0x5636a03db440
+V0x5636a03db440[label=";", shape="circle", style="filled", color="#808000", fillcolor="#FFFFC0"]
+V0x5636a03db440 -> V0x5636a03db400
+V0x5636a03db400[label="=", shape="circle", style="filled", color="#808000", fillcolor="#FFFFC0"]
+V0x5636a03db400 -> V0x5636a03db3e0
+V0x5636a03db3e0[label="y[var_2]", shape="Mrecord", style="filled", color="#800080", fillcolor="#FFC0FF"]
+V0x5636a03db400 -> V0x5636a03db420
+V0x5636a03db420[label="6", shape="octagon", style="filled", color="#008080", fillcolor="#C0FFFF"]
+V0x5636a03db440 -> V0x5636a03db4e0
+V0x5636a03db4e0[label=";", shape="circle", style="filled", color="#808000", fillcolor="#FFFFC0"]
+V0x5636a03db4e0 -> V0x5636a03db460
+V0x5636a03db460[label="out", shape="circle", style="filled", color="#808000", fillcolor="#FFFFC0"]
+V0x5636a03db460 -> V0x5636a03db4a0
+V0x5636a03db4a0[label="+", shape="circle", style="filled", color="#808000", fillcolor="#FFFFC0"]
+V0x5636a03db4a0 -> V0x5636a03db480
+V0x5636a03db480[label="x[var_1]", shape="Mrecord", style="filled", color="#800080", fillcolor="#FFC0FF"]
+V0x5636a03db4a0 -> V0x5636a03db4c0
+V0x5636a03db4c0[label="y[var_2]", shape="Mrecord", style="filled", color="#800080", fillcolor="#FFC0FF"]
+V0x5636a03db460 -> NULL0x5636a03db460[color="white"]
+NULL0x5636a03db460[color="white", label=""]
+V0x5636a03db4e0 -> V0x5636a03db520
+V0x5636a03db520[label=";", shape="circle", style="filled", color="#808000", fillcolor="#FFFFC0"]
+V0x5636a03db520 -> V0x5636a03db500
+V0x5636a03db500[label="return", shape="circle", style="filled", color="#808000", fillcolor="#FFFFC0"]
+V0x5636a03db520 -> NULL0x5636a03db520[color="white"]
+NULL0x5636a03db520[color="white", label=""]
+}

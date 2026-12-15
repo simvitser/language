@@ -1,0 +1,6 @@
+var x;
+in x;
+while (x > 0) {
+    out x;
+    in x;
+};
