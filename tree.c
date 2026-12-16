@@ -24,6 +24,7 @@ void treeDump(node_t *root) {
     if (file == NULL) return;
 
     fprintf(file, "digraph {\n");
+    fprintf(file, "bgcolor=\"#202020\"\n");
     fprintf(file, "splines=line\n");
     fprintf(file, "V%p[shape=Mrecord]\n", root);
     writeNodeGraph(file, root);
@@ -66,18 +67,18 @@ static void writeNodeGraph(FILE *file, const node_t *node) {
     }
 
     if (node->left) {
-        fprintf(file, "V%p -> V%p\n", node, node->left);
+        fprintf(file, "V%p -> V%p[color=\"#bbbbbb\"]\n", node, node->left);
         writeNodeGraph(file, node->left);
     } else if (node->right) {
-        fprintf(file, "V%p -> NULL%p[color=\"white\"]\n", node, node);
-        fprintf(file, "NULL%p[color=\"white\", label=\"\"]\n", node);
+        fprintf(file, "V%p -> NULL%p[color=\"#202020\"]\n", node, node);
+        fprintf(file, "NULL%p[color=\"#202020\", label=\"\"]\n", node);
     }
     if (node->right) {
-        fprintf(file, "V%p -> V%p\n", node, node->right);
+        fprintf(file, "V%p -> V%p[color=\"#bbbbbb\"]\n", node, node->right);
         writeNodeGraph(file, node->right);
     } else if (node->left) {
-        fprintf(file, "V%p -> NULL%p[color=\"white\"]\n", node, node);
-        fprintf(file, "NULL%p[color=\"white\", label=\"\"]\n", node);
+        fprintf(file, "V%p -> NULL%p[color=\"#202020\"]\n", node, node);
+        fprintf(file, "NULL%p[color=\"#202020\", label=\"\"]\n", node);
     }
 }
 

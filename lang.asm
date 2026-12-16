@@ -1,3 +1,6 @@
+PUSH 7
+POP BX ; start of stack frame
+
 PUSH 10
 PUSH 20
 ADD
@@ -8,6 +11,7 @@ ADD
 POP [3]
 CALL func0
 CALL func4
+CALL func5
 CALL func0
 HLT
 
@@ -23,6 +27,17 @@ OUT
 RET
 
 :func4
+PUSH 4
+POP [1]
+PUSH 6
+POP [2]
+PUSH [1]
+PUSH [2]
+ADD
+OUT
+RET
+
+:func5
 PUSH 4
 POP [1]
 PUSH 6

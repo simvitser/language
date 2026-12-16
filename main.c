@@ -24,6 +24,8 @@ int main(const int argc, const char *argv[]) {
         return 1;
     }
 
+    logInfo("Start parsing: \n%s\n", buffer);
+
     er = parseString(
         // "var x; var y; x = 5.1 * 3.4; in y; out y + 4 * 4.3; x = (x + 2)^ 2 / (x + 5) + 6; y = 10 + 4;;; if (1 + 2 + 3 * 4 + 4 + 5   ) {x = 4; x = 6; y = 6 + 7;}; x = 5;",
         buffer,

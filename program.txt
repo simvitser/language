@@ -7,7 +7,8 @@ in b;
 in c;
 
 var d;
-d = b^2 - 4 * a * c;
+
+call countD();
 
 out 6767;
 out d;
@@ -39,3 +40,8 @@ if (d == 0) {
 };
 
 out 777;
+
+def countD() {
+    d = b^2 - 4 * a * c;
+    return;
+};

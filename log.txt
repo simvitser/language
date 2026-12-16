@@ -1,81 +1,102 @@
-[stack.c   ] [42  ] [_stackCtor                 ] [13:50:12] [ INFO] ->  Init a stack 0x7ffdfefb5798
-[stack.c   ] [88  ] [_stackCtor                 ] [13:50:12] [   OK] ->  succes init stack 0x7ffdfefb5798
-[stack.c   ] [42  ] [_stackCtor                 ] [13:50:12] [ INFO] ->  Init a stack 0x7ffdfefb5738
-[stack.c   ] [88  ] [_stackCtor                 ] [13:50:12] [   OK] ->  succes init stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 10 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 20 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 20 from stack 0x7ffdfefb5738
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 10 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 30 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 30 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 30 from stack 0x7ffdfefb5738
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 30 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 60 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 40 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 40 from stack 0x7ffdfefb5738
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 60 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 100 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 100 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 57 to 0x7ffdfefb5798
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 5 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 5 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 6 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 6 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 5 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 6 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 6 from stack 0x7ffdfefb5738
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 5 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 11 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 11 from stack 0x7ffdfefb5738
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 57 from stack 0x7ffdfefb5798
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 66 to 0x7ffdfefb5798
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 4 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 4 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 6 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 6 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 4 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 6 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 6 from stack 0x7ffdfefb5738
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 4 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 10 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 10 from stack 0x7ffdfefb5738
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 66 from stack 0x7ffdfefb5798
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 75 to 0x7ffdfefb5798
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 5 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 5 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 6 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 6 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 5 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 6 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 6 from stack 0x7ffdfefb5738
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 5 from stack 0x7ffdfefb5738
-[stack.c   ] [170 ] [stackPush                  ] [13:50:12] [ INFO] ->  push el: 11 to 0x7ffdfefb5738
-[stack.c   ] [187 ] [stackPush                  ] [13:50:12] [   OK] ->  succesful push
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 11 from stack 0x7ffdfefb5738
-[stack.c   ] [204 ] [stackPop                   ] [13:50:12] [ INFO] ->  pop el: 75 from stack 0x7ffdfefb5798
-[stack.c   ] [260 ] [stackDtor                  ] [13:50:12] [ INFO] ->  destroy stack 0x7ffdfefb5738
-[stack.c   ] [260 ] [stackDtor                  ] [13:50:12] [ INFO] ->  destroy stack 0x7ffdfefb5798
+[stack.c   ] [42  ] [_stackCtor                 ] [12:49:44] [ INFO] ->  Init a stack 0x7ffe922d0fc8
+[stack.c   ] [88  ] [_stackCtor                 ] [12:49:44] [   OK] ->  succes init stack 0x7ffe922d0fc8
+[stack.c   ] [42  ] [_stackCtor                 ] [12:49:44] [ INFO] ->  Init a stack 0x7ffe922d0f68
+[stack.c   ] [88  ] [_stackCtor                 ] [12:49:44] [   OK] ->  succes init stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 7 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 7 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 10 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 20 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 20 from stack 0x7ffe922d0f68
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 10 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 30 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 30 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 30 from stack 0x7ffe922d0f68
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 30 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 60 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 40 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 40 from stack 0x7ffe922d0f68
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 60 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 100 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 100 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 75 to 0x7ffe922d0fc8
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 5 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 5 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 6 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 6 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 5 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 6 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 6 from stack 0x7ffe922d0f68
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 5 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 11 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 11 from stack 0x7ffe922d0f68
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 75 from stack 0x7ffe922d0fc8
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 84 to 0x7ffe922d0fc8
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 4 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 4 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 6 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 6 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 4 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 6 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 6 from stack 0x7ffe922d0f68
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 4 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 10 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 10 from stack 0x7ffe922d0f68
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 84 from stack 0x7ffe922d0fc8
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 93 to 0x7ffe922d0fc8
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 4 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 4 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 6 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 6 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 4 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 6 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 6 from stack 0x7ffe922d0f68
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 4 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 10 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 10 from stack 0x7ffe922d0f68
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 93 from stack 0x7ffe922d0fc8
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 102 to 0x7ffe922d0fc8
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 5 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 5 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 6 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 6 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 5 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 6 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 6 from stack 0x7ffe922d0f68
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 5 from stack 0x7ffe922d0f68
+[stack.c   ] [170 ] [stackPush                  ] [12:49:44] [ INFO] ->  push el: 11 to 0x7ffe922d0f68
+[stack.c   ] [187 ] [stackPush                  ] [12:49:44] [   OK] ->  succesful push
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 11 from stack 0x7ffe922d0f68
+[stack.c   ] [204 ] [stackPop                   ] [12:49:44] [ INFO] ->  pop el: 102 from stack 0x7ffe922d0fc8
+[stack.c   ] [260 ] [stackDtor                  ] [12:49:44] [ INFO] ->  destroy stack 0x7ffe922d0f68
+[stack.c   ] [260 ] [stackDtor                  ] [12:49:44] [ INFO] ->  destroy stack 0x7ffe922d0fc8

@@ -20,6 +20,7 @@ typedef enum {
     SYNTAX_FLB,
     SYNTAX_FRB,
     SYNTAX_ASIGN,
+    SYNTAX_COMMA,
     SYNTAX_END,
 
     SYNTAX_IF,
@@ -57,7 +58,8 @@ static const syntax_pair grammar_syntax[] = {
     {"{",  SYNTAX_FLB},
     {"}",  SYNTAX_FRB},
     {"=",  SYNTAX_ASIGN},
-    {";",  SYNTAX_END}
+    {";",  SYNTAX_END},
+    {",",  SYNTAX_COMMA}
 };
 
 static const syntax_pair grammar_words[] = {

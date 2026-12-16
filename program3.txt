@@ -1,4 +1,4 @@
-def fun1() {
+def fun1(x, y, z) {
     x = 5;
     y = 6;
     out x + y;
@@ -14,6 +14,14 @@ def fun2() {
     return;
 };
 
-call fun1();
+def fun3(x) {
+    x = 4;
+    y = 6;
+    out x + y;
+    return;
+};
+
+call fun1(1, 2, 3);
 call fun2();
-call fun1();
+call fun3(10);
+call fun1(2, 3, x + 4 + 1);

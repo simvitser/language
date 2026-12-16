@@ -19,12 +19,13 @@ typedef enum {
     PARSER_OK
 } parser_error_t;
 
-static var_table_data GLOBAL_VARS_TABLE[10000]  = {};
-static node_t*        GLOBAL_FUNCS_TABLE[10000] = {};
+#define MAX_LEN 10000
 
+static size_t    GLOBAL_VARS_TABLE[MAX_LEN] = {};
 
-static node_t    GLOBAL_NODES_ARRAY[10000] = {};
-static name_pair GLOBAL_NAMES_TABLE[10000] = {};
+static node_t*   GLOBAL_FUNCS_TABLE[MAX_LEN] = {};
+static node_t    GLOBAL_NODES_ARRAY[MAX_LEN] = {};
+static name_pair GLOBAL_NAMES_TABLE[MAX_LEN] = {};
 static size_t    GLOBAL_NAMES_NOW = 0;
 static size_t    GLOBAL_ARRAY_POS = 0;
 
@@ -39,6 +40,7 @@ static size_t    GLOBAL_ARRAY_POS = 0;
 
 #define parseOneSyntaxToken(token) \
     if (!IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos])) { \
+        syntaxErrorAtPos(*pos); \
         return PARSER_SYNTAX_ERROR; \
     } \
     if (GLOBAL_NODES_ARRAY[*pos].data.synt != token) { \
@@ -47,8 +49,8 @@ static size_t    GLOBAL_ARRAY_POS = 0;
     } \
     *pos += 1;
 
-#define TRY_PARSE_WORD(word) \
-    er = get##word(pos, context); \
+#define RUN_PARSE_FUNC_AND_RETURN_IF_MINE(word) \ 
+    er = get##word(pos, cur_node); \
     switch (er) { \
         case PARSER_OK: \
             return PARSER_OK; \
@@ -72,30 +74,32 @@ static size_t getIndexVar(const char *var_name, const int len);
 
 static node_t* getTree(ssize_t n_tokens);
 
-static parser_error_t   getLines(ssize_t *pos, node_t **context);
-static parser_error_t      getOp(ssize_t *pos, node_t **context);
-static parser_error_t    getWord(ssize_t *pos, node_t **context);
-static parser_error_t getInitVar(ssize_t *pos, node_t **context);
-static parser_error_t   getAsign(ssize_t *pos, node_t **context);
-static parser_error_t      getIf(ssize_t *pos, node_t **context);
-static parser_error_t   getWhile(ssize_t *pos, node_t **context);
-static parser_error_t     getOut(ssize_t *pos, node_t **context);
-static parser_error_t      getIn(ssize_t *pos, node_t **context);
-static parser_error_t     getDef(ssize_t *pos, node_t **context);
-static parser_error_t    getCall(ssize_t *pos, node_t **context);
-static parser_error_t  getRet(ssize_t *pos, node_t **context);
+static parser_error_t     getLines(ssize_t *pos, node_t **cur_node);
+static parser_error_t        getOp(ssize_t *pos, node_t **cur_node);
+static parser_error_t      getWord(ssize_t *pos, node_t **cur_node);
+static parser_error_t   getInitVar(ssize_t *pos, node_t **cur_node);
+static parser_error_t     getAsign(ssize_t *pos, node_t **cur_node);
+static parser_error_t        getIf(ssize_t *pos, node_t **cur_node);
+static parser_error_t     getWhile(ssize_t *pos, node_t **cur_node);
+static parser_error_t       getOut(ssize_t *pos, node_t **cur_node);
+static parser_error_t        getIn(ssize_t *pos, node_t **cur_node);
+static parser_error_t       getDef(ssize_t *pos, node_t **cur_node);
+static parser_error_t      getCall(ssize_t *pos, node_t **cur_node);
+static parser_error_t       getRet(ssize_t *pos, node_t **cur_node);
+static parser_error_t    getParams(ssize_t *pos, node_t **cur_node);
+static parser_error_t getParamVars(ssize_t *pos, node_t **cur_node);
+static parser_error_t       getDef(ssize_t *pos, node_t **cur_node);
 
 
-static parser_error_t      getMath(ssize_t *pos, node_t **context);
-static parser_error_t       getAdd(ssize_t *pos, node_t **context);
-static parser_error_t       getMul(ssize_t *pos, node_t **context);
-static parser_error_t     getPower(ssize_t *pos, node_t **context);
-static parser_error_t  getLessMore(ssize_t *pos, node_t **context);
-static parser_error_t  getBrackets(ssize_t *pos, node_t **context);
+static parser_error_t      getMath(ssize_t *pos, node_t **cur_node);
+static parser_error_t       getAdd(ssize_t *pos, node_t **cur_node);
+static parser_error_t       getMul(ssize_t *pos, node_t **cur_node);
+static parser_error_t     getPower(ssize_t *pos, node_t **cur_node);
+static parser_error_t  getLessMore(ssize_t *pos, node_t **cur_node);
+static parser_error_t  getBrackets(ssize_t *pos, node_t **cur_node);
 
-static parser_error_t  getNum(ssize_t *pos, node_t **context);
-static parser_error_t  getVar(ssize_t *pos, node_t **context);
-
+static parser_error_t  getNum(ssize_t *pos, node_t **cur_node);
+static parser_error_t  getVar(ssize_t *pos, node_t **cur_node);
 
 
 static node_t   *op2asm(node_t* node, FILE *file);
@@ -124,6 +128,8 @@ ssize_t parseString(const char *s, FILE *file) {
     if (!ans) return -1;
     
     logOK("Success parsing");
+
+    fprintf(file, "PUSH %zd\nPOP BX ; start of stack frame\n\n", GLOBAL_NAMES_NOW + 1);
 
     node_t *err_node = op2asm(ans, file);
     if (err_node) {
@@ -257,6 +263,8 @@ static ssize_t tokenizeSyntax(const char *s, ssize_t *pos) {
     for (ssize_t i = 0; i < STATIC_LEN(grammar_syntax); i++) {
         if (IS_PREFIX(grammar_syntax[i].s, s_now)) {
             GLOBAL_NODES_ARRAY[GLOBAL_ARRAY_POS] = NEW_STATIC_SYNTAX(grammar_syntax[i].op, NULL, NULL);
+            logOK("Success parsed %s", grammar_syntax[i].s);
+            // logToken(GLOBAL_ARRAY_POS);
             GLOBAL_ARRAY_POS++;
             *pos += strlen(grammar_syntax[i].s);
             return *pos;
@@ -283,8 +291,6 @@ static ssize_t tokenizeDigits(const char *s, ssize_t *pos) {
     (*pos) += shift;
     return *pos;
 }
-
-
 
 
 
@@ -344,16 +350,16 @@ static node_t* getTree(ssize_t n_tokens) {
     return ans;
 }
 
-static parser_error_t getLines(ssize_t *pos, node_t **context) {
+static parser_error_t getLines(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     node_t *ans    = NULL;
     node_t *op_now = NULL;
 
     while (1) {
         bool parsed = true;
-        parser_error_t er = getOp(pos, context);
+        parser_error_t er = getOp(pos, cur_node);
 
         switch (er) {
             case PARSER_OK:
@@ -363,7 +369,7 @@ static parser_error_t getLines(ssize_t *pos, node_t **context) {
                     op_now->right = GLOBAL_NODES_ARRAY + *pos;
                 }
                 op_now = GLOBAL_NODES_ARRAY + *pos;
-                op_now->left = *context;
+                op_now->left = *cur_node;
                 break;
             case PARSER_NOT_MINE:
                 parsed = false;
@@ -392,15 +398,15 @@ static parser_error_t getLines(ssize_t *pos, node_t **context) {
         *pos += 1;
     }
 
-    *context = ans;
+    *cur_node = ans;
     return PARSER_OK;
 }
 
-static parser_error_t getOp(ssize_t *pos, node_t **context) {
+static parser_error_t getOp(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
-    parser_error_t er = getWord(pos, context);
+    parser_error_t er = getWord(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             return PARSER_OK;
@@ -410,7 +416,7 @@ static parser_error_t getOp(ssize_t *pos, node_t **context) {
             return PARSER_SYNTAX_ERROR;
     }
 
-    er = getInitVar(pos, context);
+    er = getInitVar(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             return PARSER_OK;
@@ -420,7 +426,7 @@ static parser_error_t getOp(ssize_t *pos, node_t **context) {
             return PARSER_SYNTAX_ERROR;
     }
 
-    er = getAsign(pos, context);
+    er = getAsign(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             return PARSER_OK;
@@ -433,26 +439,26 @@ static parser_error_t getOp(ssize_t *pos, node_t **context) {
     return PARSER_NOT_MINE;
 }
 
-static parser_error_t getWord(ssize_t *pos, node_t **context) {
+static parser_error_t getWord(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     parser_error_t er = PARSER_SYNTAX_ERROR;
    
-    TRY_PARSE_WORD(If);
-    TRY_PARSE_WORD(While);
-    TRY_PARSE_WORD(Out);
-    TRY_PARSE_WORD(In);
-    TRY_PARSE_WORD(Def);
-    TRY_PARSE_WORD(Call);
-    TRY_PARSE_WORD(Ret);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(If);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(While);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(Out);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(In);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(Def);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(Call);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(Ret);
 
     return PARSER_NOT_MINE;
 }
 
-static parser_error_t getIf(ssize_t *pos, node_t **context) {
+static parser_error_t getIf(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     // parse 'if'
     if (!IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos]))           return PARSER_NOT_MINE;
@@ -464,7 +470,7 @@ static parser_error_t getIf(ssize_t *pos, node_t **context) {
     // parse '('
     parseOneSyntaxToken(SYNTAX_LB);
 
-    parser_error_t er = getMath(pos, context);
+    parser_error_t er = getMath(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -474,7 +480,7 @@ static parser_error_t getIf(ssize_t *pos, node_t **context) {
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    if_now->left = *context;
+    if_now->left = *cur_node;
 
     // parse ')'
     parseOneSyntaxToken(SYNTAX_RB);
@@ -483,7 +489,7 @@ static parser_error_t getIf(ssize_t *pos, node_t **context) {
     parseOneSyntaxToken(SYNTAX_FLB);
 
     // parse lines
-    er = getLines(pos, context);
+    er = getLines(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -493,18 +499,18 @@ static parser_error_t getIf(ssize_t *pos, node_t **context) {
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    if_now->right = *context;
+    if_now->right = *cur_node;
 
     // parse '}'
     parseOneSyntaxToken(SYNTAX_FRB);
 
-    *context = if_now;
+    *cur_node = if_now;
     return PARSER_OK;
 }
 
-static parser_error_t getWhile(ssize_t *pos, node_t **context) {
+static parser_error_t getWhile(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     // parse 'while'
     if (!IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos]))              return PARSER_NOT_MINE;
@@ -516,7 +522,7 @@ static parser_error_t getWhile(ssize_t *pos, node_t **context) {
     // parse '('
     parseOneSyntaxToken(SYNTAX_LB);
 
-    parser_error_t er = getMath(pos, context);
+    parser_error_t er = getMath(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -526,7 +532,7 @@ static parser_error_t getWhile(ssize_t *pos, node_t **context) {
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    while_now->left = *context;
+    while_now->left = *cur_node;
 
     // parse ')'
     parseOneSyntaxToken(SYNTAX_RB);
@@ -535,7 +541,7 @@ static parser_error_t getWhile(ssize_t *pos, node_t **context) {
     parseOneSyntaxToken(SYNTAX_FLB);
 
     // parse lines
-    er = getLines(pos, context);
+    er = getLines(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -545,18 +551,18 @@ static parser_error_t getWhile(ssize_t *pos, node_t **context) {
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    while_now->right = *context;
+    while_now->right = *cur_node;
 
     // parse '}'
     parseOneSyntaxToken(SYNTAX_FRB);
 
-    *context = while_now;
+    *cur_node = while_now;
     return PARSER_OK;
 }
 
-static parser_error_t getOut(ssize_t *pos, node_t **context) {
+static parser_error_t getOut(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     // parse 'out'
     if (!IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos]))            return PARSER_NOT_MINE;
@@ -565,7 +571,7 @@ static parser_error_t getOut(ssize_t *pos, node_t **context) {
     node_t *out_now = GLOBAL_NODES_ARRAY + *pos;
     *pos += 1;
 
-    parser_error_t er = getMath(pos, context);
+    parser_error_t er = getMath(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -575,15 +581,15 @@ static parser_error_t getOut(ssize_t *pos, node_t **context) {
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    out_now->left = *context;
+    out_now->left = *cur_node;
 
-    *context = out_now;
+    *cur_node = out_now;
     return PARSER_OK;
 }
 
-static parser_error_t getIn(ssize_t *pos, node_t **context) {
+static parser_error_t getIn(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     // parse 'in'
     if (!IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos]))            return PARSER_NOT_MINE;
@@ -592,7 +598,7 @@ static parser_error_t getIn(ssize_t *pos, node_t **context) {
     node_t *in_now = GLOBAL_NODES_ARRAY + *pos;
     *pos += 1;
 
-    parser_error_t er = getVar(pos, context);
+    parser_error_t er = getVar(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -602,15 +608,15 @@ static parser_error_t getIn(ssize_t *pos, node_t **context) {
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    in_now->left = *context;
+    in_now->left = *cur_node;
 
-    *context = in_now;
+    *cur_node = in_now;
     return PARSER_OK;
 }
 
-static parser_error_t getDef(ssize_t *pos, node_t **context) {
+static parser_error_t getDef(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     // parse 'def'
     if (!IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos]))            return PARSER_NOT_MINE;
@@ -619,7 +625,7 @@ static parser_error_t getDef(ssize_t *pos, node_t **context) {
     node_t *def_now = GLOBAL_NODES_ARRAY + *pos;
     *pos += 1;
 
-    parser_error_t er = getVar(pos, context);
+    parser_error_t er = getVar(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -630,17 +636,27 @@ static parser_error_t getDef(ssize_t *pos, node_t **context) {
             return PARSER_SYNTAX_ERROR;
     }
     
-    GLOBAL_FUNCS_TABLE[(*context)->data.var] = def_now;
+    GLOBAL_FUNCS_TABLE[(*cur_node)->data.var] = def_now;
 
     // parse '('
     parseOneSyntaxToken(SYNTAX_LB);
+    er = getParamVars(pos, cur_node);
+    switch (er) {
+        case PARSER_OK:
+            def_now->left = *cur_node;
+            break;
+        case PARSER_NOT_MINE:
+            break;
+        case PARSER_SYNTAX_ERROR:
+            return PARSER_SYNTAX_ERROR;
+    }
     // parse ')'
     parseOneSyntaxToken(SYNTAX_RB);
     // parse '{'
     parseOneSyntaxToken(SYNTAX_FLB);
 
     // parse lines
-    er = getLines(pos, context);
+    er = getLines(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -650,7 +666,7 @@ static parser_error_t getDef(ssize_t *pos, node_t **context) {
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    def_now->right = *context;
+    def_now->right = *cur_node;
 
     // parse '}'
     parseOneSyntaxToken(SYNTAX_FRB);
@@ -662,13 +678,13 @@ static parser_error_t getDef(ssize_t *pos, node_t **context) {
         return PARSER_SYNTAX_ERROR;
     }
 
-    *context = def_now;
+    *cur_node = def_now;
     return PARSER_OK;
 }
 
-static parser_error_t getCall(ssize_t *pos, node_t **context) {
+static parser_error_t getCall(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     // parse 'call'
     if (!IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos]))             return PARSER_NOT_MINE;
@@ -677,7 +693,7 @@ static parser_error_t getCall(ssize_t *pos, node_t **context) {
     node_t *call_now = GLOBAL_NODES_ARRAY + *pos;
     *pos += 1;
 
-    parser_error_t er = getVar(pos, context);
+    parser_error_t er = getVar(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -688,20 +704,30 @@ static parser_error_t getCall(ssize_t *pos, node_t **context) {
             return PARSER_SYNTAX_ERROR;
     }
    
-    call_now->left = *context;
+    call_now->right = *cur_node;
 
     // parse '('
     parseOneSyntaxToken(SYNTAX_LB);
+    er = getParams(pos, cur_node);
+    switch (er) {
+        case PARSER_OK:
+            call_now->left = *cur_node;
+            break;
+        case PARSER_NOT_MINE:
+            break;
+        case PARSER_SYNTAX_ERROR:
+            return PARSER_SYNTAX_ERROR;
+    }
     // parse ')'
     parseOneSyntaxToken(SYNTAX_RB);
     
-    *context = call_now;
+    *cur_node = call_now;
     return PARSER_OK;
 }
 
-static parser_error_t getRet(ssize_t *pos, node_t **context) {
+static parser_error_t getRet(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
     
     logInfo("Try to parse ret from pos %zd", *pos);
 
@@ -713,13 +739,13 @@ static parser_error_t getRet(ssize_t *pos, node_t **context) {
     *pos += 1;
     logOK("parsed ret from pos %zd", *pos);
 
-    *context = ret_now;
+    *cur_node = ret_now;
     return PARSER_OK;
 }
 
-static parser_error_t getInitVar(ssize_t *pos, node_t **context) {
+static parser_error_t getInitVar(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     // parse 'var'
     if (!IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos]))            return PARSER_NOT_MINE;
@@ -728,7 +754,7 @@ static parser_error_t getInitVar(ssize_t *pos, node_t **context) {
     node_t *var_now = GLOBAL_NODES_ARRAY + *pos;
     *pos += 1;
 
-    parser_error_t er = getVar(pos, context);
+    parser_error_t er = getVar(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -738,18 +764,18 @@ static parser_error_t getInitVar(ssize_t *pos, node_t **context) {
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    var_now->left = *context;
+    var_now->left = *cur_node;
 
-    *context = var_now;
+    *cur_node = var_now;
     return PARSER_OK;
 }
 
-static parser_error_t getAsign(ssize_t *pos, node_t **context) {
+static parser_error_t getAsign(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     // parse var
-    parser_error_t er = getVar(pos, context);
+    parser_error_t er = getVar(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -758,13 +784,13 @@ static parser_error_t getAsign(ssize_t *pos, node_t **context) {
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    node_t *var_now = *context;
+    node_t *var_now = *cur_node;
     node_t *asign_now = GLOBAL_NODES_ARRAY + *pos;
 
     // parse '='
     parseOneSyntaxToken(SYNTAX_ASIGN); 
     
-    er = getMath(pos, context);
+    er = getMath(pos, cur_node);
     switch (er) {
         case PARSER_OK:
             break;
@@ -775,34 +801,124 @@ static parser_error_t getAsign(ssize_t *pos, node_t **context) {
             return PARSER_SYNTAX_ERROR;
     }
     asign_now->left  = var_now;
-    asign_now->right = *context;
+    asign_now->right = *cur_node;
 
-    *context = asign_now;
+    *cur_node = asign_now;
     return PARSER_OK;
 }
 
-static parser_error_t getMath(ssize_t *pos, node_t **context) {
+
+static parser_error_t getParams(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
+    
+    logInfo("Start parsing params of call func, cur_pos: \n");
+    logToken(*pos);
 
-    return getLessMore(pos, context);
-}
-
-static parser_error_t getLessMore(ssize_t *pos, node_t **context) {
-    assert(pos);
-    assert(context);
-
-    parser_error_t er = getAdd(pos, context);
+    parser_error_t er = getMath(pos, cur_node);
     switch (er) {
         case PARSER_OK: 
             break;
         case PARSER_NOT_MINE:
-            syntaxErrorAtPos(*pos);
-            return PARSER_SYNTAX_ERROR;
+            return PARSER_NOT_MINE;
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    node_t *node1 = *context;
+    node_t *node1 = *cur_node;
+    node_t *op_node = NULL;
+    while (IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos])
+            && GLOBAL_NODES_ARRAY[*pos].data.synt == SYNTAX_COMMA) {
+        op_node = GLOBAL_NODES_ARRAY + *pos;
+        *pos += 1;
+
+        er = getMath(pos, cur_node);
+        switch (er) {
+            case PARSER_OK: 
+                break;
+            case PARSER_NOT_MINE:
+                syntaxErrorAtPos(*pos);
+                return PARSER_SYNTAX_ERROR;
+            case PARSER_SYNTAX_ERROR:
+                return PARSER_SYNTAX_ERROR;
+        }
+        node_t *node2 = *cur_node;
+
+        op_node->left  = node1;
+        op_node->right = node2;
+        node1 = op_node;
+    }
+    
+    if (op_node == NULL) *cur_node = node1;
+    else                 *cur_node = op_node;
+    logOK("parsed params ok");
+    return PARSER_OK;
+}
+
+static parser_error_t getParamVars(ssize_t *pos, node_t **cur_node) {
+    assert(pos);
+    assert(cur_node);
+
+    parser_error_t er = getVar(pos, cur_node);
+    switch (er) {
+        case PARSER_OK: 
+            break;
+        case PARSER_NOT_MINE:
+            return PARSER_NOT_MINE;
+        case PARSER_SYNTAX_ERROR:
+            return PARSER_SYNTAX_ERROR;
+    }
+    node_t *node1 = *cur_node;
+    node_t *op_node = NULL;
+    while (IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos])
+            && GLOBAL_NODES_ARRAY[*pos].data.synt == SYNTAX_COMMA) {
+        op_node = GLOBAL_NODES_ARRAY + *pos;
+        *pos += 1;
+
+        er = getVar(pos, cur_node);
+        switch (er) {
+            case PARSER_OK: 
+                break;
+            case PARSER_NOT_MINE:
+                syntaxErrorAtPos(*pos);
+                return PARSER_SYNTAX_ERROR;
+            case PARSER_SYNTAX_ERROR:
+                return PARSER_SYNTAX_ERROR;
+        }
+        node_t *node2 = *cur_node;
+
+        op_node->left  = node1;
+        op_node->right = node2;
+        node1 = op_node;
+    }
+    
+    if (op_node == NULL) *cur_node = node1;
+    else                 *cur_node = op_node;
+    return PARSER_OK;
+}
+
+
+
+static parser_error_t getMath(ssize_t *pos, node_t **cur_node) {
+    assert(pos);
+    assert(cur_node);
+
+    return getLessMore(pos, cur_node);
+}
+
+static parser_error_t getLessMore(ssize_t *pos, node_t **cur_node) {
+    assert(pos);
+    assert(cur_node);
+
+    parser_error_t er = getAdd(pos, cur_node);
+    switch (er) {
+        case PARSER_OK: 
+            break;
+        case PARSER_NOT_MINE:
+            return PARSER_NOT_MINE;
+        case PARSER_SYNTAX_ERROR:
+            return PARSER_SYNTAX_ERROR;
+    }
+    node_t *node1 = *cur_node;
 
     if (!IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos])) {
         return PARSER_OK;
@@ -814,7 +930,7 @@ static parser_error_t getLessMore(ssize_t *pos, node_t **context) {
     node_t *op_node = GLOBAL_NODES_ARRAY + *pos;
     *pos += 1;
 
-    er = getAdd(pos, context);
+    er = getAdd(pos, cur_node);
     switch (er) {
         case PARSER_OK: 
             break;
@@ -824,31 +940,32 @@ static parser_error_t getLessMore(ssize_t *pos, node_t **context) {
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    node_t *node2 = *context;
+    node_t *node2 = *cur_node;
 
     op_node->left  = node1;
     op_node->right = node2;
     
-    *context = op_node;
+    *cur_node = op_node;
     
     return PARSER_OK;
 }
 
-static parser_error_t getAdd(ssize_t *pos, node_t **context) {
+static parser_error_t getAdd(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
-    parser_error_t er = getMul(pos, context);
+    logInfo("start parsing add");
+
+    parser_error_t er = getMul(pos, cur_node);
     switch (er) {
         case PARSER_OK: 
             break;
         case PARSER_NOT_MINE:
-            syntaxErrorAtPos(*pos);
-            return PARSER_SYNTAX_ERROR;
+            return PARSER_NOT_MINE;
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    node_t *node1 = *context;
+    node_t *node1 = *cur_node;
     node_t *op_node = NULL;
     while (IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos])
             && GLOBAL_NODES_ARRAY[*pos].data.synt == SYNTAX_ADD
@@ -856,7 +973,7 @@ static parser_error_t getAdd(ssize_t *pos, node_t **context) {
         op_node = GLOBAL_NODES_ARRAY + *pos;
         *pos += 1;
 
-        er = getMul(pos, context);
+        er = getMul(pos, cur_node);
         switch (er) {
             case PARSER_OK: 
                 break;
@@ -866,33 +983,32 @@ static parser_error_t getAdd(ssize_t *pos, node_t **context) {
             case PARSER_SYNTAX_ERROR:
                 return PARSER_SYNTAX_ERROR;
         }
-        node_t *node2 = *context;
+        node_t *node2 = *cur_node;
 
         op_node->left  = node1;
         op_node->right = node2;
         node1 = op_node;
     }
     
-    if (op_node == NULL) *context = node1;
-    else                 *context = op_node;
+    if (op_node == NULL) *cur_node = node1;
+    else                 *cur_node = op_node;
     return PARSER_OK;
 }
 
-static parser_error_t getMul(ssize_t *pos, node_t **context) {
+static parser_error_t getMul(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
-    parser_error_t er = getPower(pos, context);
+    parser_error_t er = getPower(pos, cur_node);
     switch (er) {
         case PARSER_OK: 
             break;
         case PARSER_NOT_MINE:
-            syntaxErrorAtPos(*pos);
-            return PARSER_SYNTAX_ERROR;
+            return PARSER_NOT_MINE;
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    node_t *node1 = *context;
+    node_t *node1 = *cur_node;
     node_t *op_node = NULL;
     while (IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos])
             && GLOBAL_NODES_ARRAY[*pos].data.synt == SYNTAX_MUL
@@ -900,7 +1016,7 @@ static parser_error_t getMul(ssize_t *pos, node_t **context) {
         op_node = GLOBAL_NODES_ARRAY + *pos;
         *pos += 1;
 
-        er = getPower(pos, context);
+        er = getPower(pos, cur_node);
         switch (er) {
             case PARSER_OK: 
                 break;
@@ -910,40 +1026,39 @@ static parser_error_t getMul(ssize_t *pos, node_t **context) {
             case PARSER_SYNTAX_ERROR:
                 return PARSER_SYNTAX_ERROR;
         }
-        node_t *node2 = *context;
+        node_t *node2 = *cur_node;
 
         op_node->left  = node1;
         op_node->right = node2;
         node1 = op_node;
     }
     
-    if (op_node == NULL) *context = node1;
-    else                 *context = op_node;
+    if (op_node == NULL) *cur_node = node1;
+    else                 *cur_node = op_node;
     return PARSER_OK;
 }
 
-static parser_error_t getPower(ssize_t *pos, node_t **context) {
+static parser_error_t getPower(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
-    parser_error_t er = getBrackets(pos, context);
+    parser_error_t er = getBrackets(pos, cur_node);
     switch (er) {
         case PARSER_OK: 
             break;
         case PARSER_NOT_MINE:
-            syntaxErrorAtPos(*pos);
-            return PARSER_SYNTAX_ERROR;
+            return PARSER_NOT_MINE;
         case PARSER_SYNTAX_ERROR:
             return PARSER_SYNTAX_ERROR;
     }
-    node_t *node1 = *context;
+    node_t *node1 = *cur_node;
     node_t *op_node = NULL;
     while (IS_SYNTAX(&GLOBAL_NODES_ARRAY[*pos])
             && GLOBAL_NODES_ARRAY[*pos].data.synt == SYNTAX_POWER) {
         op_node = GLOBAL_NODES_ARRAY + *pos;
         *pos += 1;
 
-        er = getBrackets(pos, context);
+        er = getBrackets(pos, cur_node);
         switch (er) {
             case PARSER_OK: 
                 break;
@@ -953,28 +1068,28 @@ static parser_error_t getPower(ssize_t *pos, node_t **context) {
             case PARSER_SYNTAX_ERROR:
                 return PARSER_SYNTAX_ERROR;
         }
-        node_t *node2 = *context;
+        node_t *node2 = *cur_node;
 
         op_node->left  = node1;
         op_node->right = node2;
         node1 = op_node;
     }
     
-    if (op_node == NULL) *context = node1;
-    else                 *context = op_node;
+    if (op_node == NULL) *cur_node = node1;
+    else                 *cur_node = op_node;
     return PARSER_OK;
 }
 
-static parser_error_t getBrackets(ssize_t *pos, node_t **context) {
+static parser_error_t getBrackets(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     parser_error_t er = PARSER_SYNTAX_ERROR;
     switch (GLOBAL_NODES_ARRAY[*pos].type) {
         case NODE_TYPE_SYNTAX:
             if (GLOBAL_NODES_ARRAY[*pos].data.synt != SYNTAX_LB) return PARSER_NOT_MINE;
             parseOneSyntaxToken(SYNTAX_LB);
-            er = getMath(pos, context);
+            er = getMath(pos, cur_node);
             switch (er) {
                 case PARSER_OK:
                     break;
@@ -987,7 +1102,7 @@ static parser_error_t getBrackets(ssize_t *pos, node_t **context) {
             parseOneSyntaxToken(SYNTAX_RB);
             return PARSER_OK;
         case NODE_TYPE_CONST:
-            er = getNum(pos, context);
+            er = getNum(pos, cur_node);
             switch (er) {
                 case PARSER_OK:
                     return PARSER_OK;
@@ -998,7 +1113,7 @@ static parser_error_t getBrackets(ssize_t *pos, node_t **context) {
                     return PARSER_SYNTAX_ERROR;
             }
         case NODE_TYPE_VAR:
-            er = getVar(pos, context);
+            er = getVar(pos, cur_node);
             switch (er) {
                 case PARSER_OK:
                     return PARSER_OK;
@@ -1012,23 +1127,23 @@ static parser_error_t getBrackets(ssize_t *pos, node_t **context) {
     return PARSER_OK;
 }
 
-static parser_error_t getNum(ssize_t *pos, node_t **context) {
+static parser_error_t getNum(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
 
     if (!IS_CONST(&GLOBAL_NODES_ARRAY[*pos])) return PARSER_NOT_MINE;
-    *context = GLOBAL_NODES_ARRAY + *pos;
+    *cur_node = GLOBAL_NODES_ARRAY + *pos;
     *pos += 1;
     return PARSER_OK;
 }
 
-static parser_error_t getVar(ssize_t *pos, node_t **context) {
+static parser_error_t getVar(ssize_t *pos, node_t **cur_node) {
     assert(pos);
-    assert(context);
+    assert(cur_node);
     logInfo("Try to parse var from pos %zd", *pos);
 
     if (!IS_VAR(&GLOBAL_NODES_ARRAY[*pos])) return PARSER_NOT_MINE;
-    *context = GLOBAL_NODES_ARRAY + *pos;
+    *cur_node = GLOBAL_NODES_ARRAY + *pos;
     *pos += 1;
     logOK("parsed var from pos %zd", *pos);
     return PARSER_OK;
@@ -1095,7 +1210,7 @@ static node_t *op2asm(node_t* node, FILE *file) {
             break;
         }
 
-        case SYNTAX_CALL: fprintf(file, "CALL func%zd\n", op->left->data.var); break;
+        case SYNTAX_CALL: fprintf(file, "CALL func%zd\n", op->right->data.var); break;
 
         case SYNTAX_RET: fprintf(file, "RET\n"); break;
 
@@ -1131,11 +1246,11 @@ static node_t *math2asm(node_t* node, FILE *file) {
 
     
     switch (node->data.synt) {
-        case SYNTAX_ADD:   fprintf(file, "ADD\n");   return NULL;
-        case SYNTAX_SUB:   fprintf(file, "SUB\n");   return NULL;
-        case SYNTAX_MUL:   fprintf(file, "MUL\n");   return NULL;
-        case SYNTAX_DIV:   fprintf(file, "DIV\n");   return NULL;
-        case SYNTAX_POWER: fprintf(file, "POWER\n"); return NULL;
+        case SYNTAX_ADD:   EMIT_ADD();   return NULL;
+        case SYNTAX_SUB:   EMIT_SUB();   return NULL;
+        case SYNTAX_MUL:   EMIT_MUL();   return NULL;
+        case SYNTAX_DIV:   EMIT_DIV();   return NULL;
+        case SYNTAX_POWER: EMIT_POWER(); return NULL;
 
         case SYNTAX_MORE_EQUAL: {
             fprintf(file, "JAE 1more%p\n", node);
@@ -1158,7 +1273,7 @@ static node_t *math2asm(node_t* node, FILE *file) {
         }
 
         case SYNTAX_MORE: {
-            fprintf(file, "JA 1more%p\n", node);
+            fprintf(file, "JA 1more%p\n", node); //TODO: Emit()
             fprintf(file, "PUSH 0\n");
             fprintf(file, "JMP 2more%p\n", node);
             fprintf(file, ":1more%p\n", node);
