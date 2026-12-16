@@ -1,0 +1,16 @@
+i = 0;
+
+def f(x, y, z) {
+    out 1000 + i;
+    out x;
+    out y;
+    out z;
+    if (i == 10) {
+        return;
+    };
+    i = i + 1;
+    call f(x + 1, y + 1, z + 1);
+    return;
+};
+
+call f(1, 2, 3);

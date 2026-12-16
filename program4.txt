@@ -1,0 +1,37 @@
+def f() {
+    var x;
+    x = 3;
+    out x + y;
+    return;
+};
+
+def f2() {
+    var y;
+    y = 500;
+    out x + y;
+    return;
+};
+
+def req() {
+    out 888;
+    var x;
+    in x;
+    if (x == 0) {
+        return;
+    };
+    call req();
+    out x;
+    return;
+};
+
+x = 5;
+y = 10;
+call f();
+call f2();
+out x + y;
+call f();
+call f2();
+out x + y;
+out 777;
+
+call req();

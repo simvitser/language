@@ -28,6 +28,7 @@ static node_t    GLOBAL_NODES_ARRAY[MAX_LEN] = {};
 static name_pair GLOBAL_NAMES_TABLE[MAX_LEN] = {};
 static size_t    GLOBAL_NAMES_NOW = 0;
 static size_t    GLOBAL_ARRAY_POS = 0;
+static size_t    GLOBAL_FUNC_STACK_SIZE = 0;
 
 #define syntaxErrorParse(pos, expected, get) \
         printfError("Syntax error at pos: %zd, expected: %s get: %s in function %s\n", \
@@ -49,8 +50,8 @@ static size_t    GLOBAL_ARRAY_POS = 0;
     } \
     *pos += 1;
 
-#define RUN_PARSE_FUNC_AND_RETURN_IF_MINE(word) \ 
-    er = get##word(pos, cur_node); \
+#define RUN_PARSE_FUNC_AND_RETURN_IF_MINE(func) \
+    er = func(pos, cur_node); \
     switch (er) { \
         case PARSER_OK: \
             return PARSER_OK; \
@@ -107,6 +108,33 @@ static node_t *func2asm(size_t name, node_t* node, FILE *file);
 static node_t *math2asm(node_t* node, FILE *file);
 
 
+static size_t getNFuncParams(size_t name) {
+    assert(GLOBAL_FUNCS_TABLE[name]);
+    
+    node_t* f = GLOBAL_FUNCS_TABLE[name];
+    
+    if (f->left == NULL) return 0;
+    size_t ans = 1;
+    while (!IS_VAR(f->left)) {
+        ans++;
+        f = f->left;
+    }
+    return ans;
+}
+
+static size_t _getNFuncLocalVarsReq(node_t *node) {
+    if (node == NULL) return 0;
+    if (IS_SYNTAX(node) && node->data.synt == SYNTAX_VAR) return 1;
+    return _getNFuncLocalVarsReq(node->left) + _getNFuncLocalVarsReq(node->right);
+}
+
+static size_t getNFuncLocalVars(size_t name) {
+    assert(GLOBAL_FUNCS_TABLE[name]);
+    
+    node_t* f = GLOBAL_FUNCS_TABLE[name]; 
+    return getNFuncParams(name) + _getNFuncLocalVarsReq(f);
+}
+
 
 ssize_t parseString(const char *s, FILE *file) {
     assert(s);
@@ -129,7 +157,7 @@ ssize_t parseString(const char *s, FILE *file) {
     
     logOK("Success parsing");
 
-    fprintf(file, "PUSH %zd\nPOP BX ; start of stack frame\n\n", GLOBAL_NAMES_NOW + 1);
+    fprintf(file, "PUSH %zd\nPOP BX ; start of stack frame\n\n", GLOBAL_NAMES_NOW);
 
     node_t *err_node = op2asm(ans, file);
     if (err_node) {
@@ -214,10 +242,10 @@ static size_t getIndexVar(const char *var_name, const int len) {
     assert(var_name);
 
     for (size_t i = 0; i < GLOBAL_NAMES_NOW; i++) {
-        if (!strncmp(GLOBAL_NAMES_TABLE[i].s, var_name, GLOBAL_NAMES_TABLE[i].len)) return i;
+        if (len == GLOBAL_NAMES_TABLE[i].len && !strncmp(GLOBAL_NAMES_TABLE[i].s, var_name, GLOBAL_NAMES_TABLE[i].len)) return i;
     }
 
-    GLOBAL_NAMES_TABLE[GLOBAL_NAMES_NOW] = (name_pair){strdup(var_name), len, GLOBAL_NAMES_NOW};
+    GLOBAL_NAMES_TABLE[GLOBAL_NAMES_NOW] = (name_pair){var_name, len, GLOBAL_NAMES_NOW};
     GLOBAL_NAMES_NOW++;
 
     return GLOBAL_NAMES_NOW - 1;
@@ -445,13 +473,13 @@ static parser_error_t getWord(ssize_t *pos, node_t **cur_node) {
 
     parser_error_t er = PARSER_SYNTAX_ERROR;
    
-    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(If);
-    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(While);
-    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(Out);
-    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(In);
-    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(Def);
-    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(Call);
-    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(Ret);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(getIf);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(getWhile);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(getOut);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(getIn);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(getDef);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(getCall);
+    RUN_PARSE_FUNC_AND_RETURN_IF_MINE(getRet);
 
     return PARSER_NOT_MINE;
 }
@@ -738,6 +766,17 @@ static parser_error_t getRet(ssize_t *pos, node_t **cur_node) {
     node_t *ret_now = GLOBAL_NODES_ARRAY + *pos;
     *pos += 1;
     logOK("parsed ret from pos %zd", *pos);
+
+    parser_error_t err = getMath(pos, cur_node);
+    switch (err) {
+        case PARSER_OK:
+            ret_now->left = *cur_node;
+            break;
+        case PARSER_NOT_MINE:
+            break;
+        case PARSER_SYNTAX_ERROR:
+            return PARSER_SYNTAX_ERROR;
+    }
 
     *cur_node = ret_now;
     return PARSER_OK;
@@ -1087,20 +1126,36 @@ static parser_error_t getBrackets(ssize_t *pos, node_t **cur_node) {
     parser_error_t er = PARSER_SYNTAX_ERROR;
     switch (GLOBAL_NODES_ARRAY[*pos].type) {
         case NODE_TYPE_SYNTAX:
-            if (GLOBAL_NODES_ARRAY[*pos].data.synt != SYNTAX_LB) return PARSER_NOT_MINE;
-            parseOneSyntaxToken(SYNTAX_LB);
-            er = getMath(pos, cur_node);
-            switch (er) {
-                case PARSER_OK:
-                    break;
-                case PARSER_NOT_MINE:
-                    syntaxErrorAtPos(*pos);
-                    return PARSER_SYNTAX_ERROR;
-                case PARSER_SYNTAX_ERROR:
-                    return PARSER_SYNTAX_ERROR;
+            if (GLOBAL_NODES_ARRAY[*pos].data.synt == SYNTAX_LB) {
+                parseOneSyntaxToken(SYNTAX_LB);
+                er = getMath(pos, cur_node);
+                switch (er) {
+                    case PARSER_OK:
+                        break;
+                    case PARSER_NOT_MINE:
+                        syntaxErrorAtPos(*pos);
+                        return PARSER_SYNTAX_ERROR;
+                    case PARSER_SYNTAX_ERROR:
+                        return PARSER_SYNTAX_ERROR;
+                }
+                parseOneSyntaxToken(SYNTAX_RB);
+                return PARSER_OK;
             }
-            parseOneSyntaxToken(SYNTAX_RB);
-            return PARSER_OK;
+            if (GLOBAL_NODES_ARRAY[*pos].data.synt == SYNTAX_CALL) {
+                er = getCall(pos, cur_node);
+                switch (er) {
+                    case PARSER_OK:
+                        break;
+                    case PARSER_NOT_MINE:
+                        syntaxErrorAtPos(*pos);
+                        return PARSER_SYNTAX_ERROR;
+                    case PARSER_SYNTAX_ERROR:
+                        return PARSER_SYNTAX_ERROR;
+                }
+                return PARSER_OK;
+            }
+            return PARSER_NOT_MINE;
+
         case NODE_TYPE_CONST:
             er = getNum(pos, cur_node);
             switch (er) {
@@ -1150,6 +1205,40 @@ static parser_error_t getVar(ssize_t *pos, node_t **cur_node) {
 }
 
 
+static node_t *callFunc2asm(node_t *node, FILE* file) {
+    EMIT_COMMENT("now we start call func%zd\n", node->right->data.var);            
+    node_t* f = node;
+
+    if (f->left) {
+        size_t i_param = 1;
+        while (IS_SYNTAX(f->left) && f->left->data.synt == SYNTAX_COMMA) {
+            node_t *ans = math2asm(f->left->right, file);
+            if (ans) return ans;
+            EMIT_COMMENT("pushing arg");
+            EMIT_POP_BX_SHIFT("%zu", i_param + GLOBAL_FUNC_STACK_SIZE);
+            EMIT_COMMENT("pushed arg");
+            i_param++;
+            f = f->left;
+        }
+        node_t *ans = math2asm(f->left, file);
+        if (ans) return ans;
+        
+        EMIT_POP_BX_SHIFT("%zu", i_param + GLOBAL_FUNC_STACK_SIZE);
+    }
+
+    if (GLOBAL_FUNC_STACK_SIZE) {
+        EMIT_BX_ADD("%zu", GLOBAL_FUNC_STACK_SIZE);
+    }
+
+    EMIT_CALL("func%zd", node->right->data.var);
+    
+    if (GLOBAL_FUNC_STACK_SIZE) {
+        EMIT_BX_ADD("-%zu", GLOBAL_FUNC_STACK_SIZE);
+    }
+
+    return NULL;
+}
+
 
 static node_t *op2asm(node_t* node, FILE *file) {
     logInfo("start op2asm[%p]", node);
@@ -1163,56 +1252,93 @@ static node_t *op2asm(node_t* node, FILE *file) {
     
     switch (op->data.synt) {
         case SYNTAX_VAR: {
-            break; //TODO: области видимости
+            name_pair tmp = getStringVar(op->left->data.var);
+            EMIT_COMMENT("var %.*s, id = %zu", tmp.len, tmp.s, GLOBAL_NAMES_NOW);
+            GLOBAL_VARS_TABLE[op->left->data.var] = GLOBAL_NAMES_NOW;
+            GLOBAL_NAMES_NOW++;
+            break;
         }
 
         case SYNTAX_ASIGN: {
             node_t *ans = math2asm(op->right, file);
             if (ans) return ans;
-            fprintf(file, "POP [%zd]\n", op->left->data.var);
+            // fprintf(file, "POP [%zd]\n", op->left->data.var);
+            // EMIT_POP("[%zd]", op->left->data.var);
+            if (GLOBAL_VARS_TABLE[op->left->data.var]) {
+                EMIT_POP_BX_SHIFT("%zd", GLOBAL_VARS_TABLE[op->left->data.var])
+            } else {
+                EMIT_POP("[%zd]", op->left->data.var);
+            }
             break;
         }
 
         case SYNTAX_IN: {
-            fprintf(file, "IN\n");
-            fprintf(file, "POP [%zd]\n", op->left->data.var);
+            EMIT_IN();
+            if (GLOBAL_VARS_TABLE[op->left->data.var]) {
+                EMIT_POP_BX_SHIFT("%zd", GLOBAL_VARS_TABLE[op->left->data.var])
+            } else {
+                EMIT_POP("[%zd]", op->left->data.var);
+            }
+            // fprintf(file, "IN\n");
+            // fprintf(file, "POP [%zd]\n", op->left->data.var);
             break;
         }
 
         case SYNTAX_OUT: {
             node_t *ans = math2asm(op->left, file);
             if (ans) return ans;
-            fprintf(file, "OUT\n");
+            EMIT_OUT();
             break;
         }
 
         case SYNTAX_IF: {
             node_t *ans = math2asm(op->left,  file);
             if (ans) return ans;
-            fprintf(file, "PUSH 0\n");
-            fprintf(file, "JE if%p\n", op);
+            // fprintf(file, "PUSH 0\n");
+            // fprintf(file, "JE if%p\n", op);
+            EMIT_PUSH("0");
+            EMIT_JE("if%p", op);
             ans = op2asm(op->right, file);
             if (ans) return ans;
-            fprintf(file, ":if%p\n", op);
+            EMIT_TAG("if%p", op);
+            // fprintf(file, ":if%p\n", op);
             break;
         }
 
         case SYNTAX_WHILE: {
-            fprintf(file, ":while1%p\n", op);
+            EMIT_TAG("while1%p", op);
+            // fprintf(file, ":while1%p\n", op);
             node_t *ans = math2asm(op->left,  file);
             if (ans) return ans;
-            fprintf(file, "PUSH 0\n");
-            fprintf(file, "JE while2%p\n", op);
+            // fprintf(file, "PUSH 0\n");
+            // fprintf(file, "JE while2%p\n", op);
+            EMIT_PUSH("0");
+            EMIT_JE("while2%p", op);
             ans = op2asm(op->right, file);
             if (ans) return ans;
-            fprintf(file, "JMP while1%p\n", op);
-            fprintf(file, ":while2%p\n", op);
+            // fprintf(file, "JMP while1%p\n", op);
+            // fprintf(file, ":while2%p\n", op);
+            EMIT_JMP("while1%p", op);
+            EMIT_TAG("while2%p", op);
             break;
         }
 
-        case SYNTAX_CALL: fprintf(file, "CALL func%zd\n", op->right->data.var); break;
+        case SYNTAX_CALL: {
+            node_t *ans = callFunc2asm(op, file);
+            if (ans) return ans;
+            break;
+        }
 
-        case SYNTAX_RET: fprintf(file, "RET\n"); break;
+        case SYNTAX_RET: 
+            // fprintf(file, "RET\n");
+            if (op->left) {
+                node_t *ans = math2asm(op->left, file);
+                if (ans) return ans;
+
+                EMIT_POP("AX");
+            }
+            EMIT_RET();
+            break;
 
         case SYNTAX_DEF: break;
 
@@ -1228,12 +1354,27 @@ static node_t *math2asm(node_t* node, FILE *file) {
     assert(file);
 
     if (IS_CONST(node)) {
-        fprintf(file, "PUSH %lg\n", node->data.value);
+        // fprintf(file, "PUSH %lg\n", node->data.value);
+        EMIT_PUSH("%lg", node->data.value);
         return NULL;
     }
 
     if (IS_VAR(node)) {
-        fprintf(file, "PUSH [%zd]\n", node->data.var); //TODO: области видимости
+        // fprintf(file, "PUSH [%zd]\n", node->data.var);
+        if (GLOBAL_VARS_TABLE[node->data.var]) {
+            EMIT_PUSH_BX_SHIFT("%zd", GLOBAL_VARS_TABLE[node->data.var]);
+            EMIT_COMMENT("%.*s\n", getStringVar(node->data.var).len, getStringVar(node->data.var).s);
+        } else {
+            EMIT_COMMENT("found global var");
+            EMIT_PUSH("[%zd]", node->data.var);
+        }
+        return NULL;
+    }
+
+    if (node->data.synt == SYNTAX_CALL) {
+        node_t *ans = callFunc2asm(node, file);
+        if (ans) return ans;
+        EMIT_PUSH("AX");
         return NULL;
     }
 
@@ -1328,7 +1469,25 @@ static node_t *func2asm(size_t name, node_t* node, FILE *file) {
     assert(IS_SYNTAX(node->right));
 
     node_t *op = node->right;
-    fprintf(file, "\n:func%zd\n", name);
+    memset(GLOBAL_VARS_TABLE, 0, MAX_LEN * sizeof(GLOBAL_VARS_TABLE[0]));
+    GLOBAL_NAMES_NOW = getNFuncParams(name) + 1;
+    GLOBAL_FUNC_STACK_SIZE = getNFuncLocalVars(name);
+
+    size_t i_param = 1;
+    node_t* f = GLOBAL_FUNCS_TABLE[name];
+    
+    if (f->left) {
+        while (IS_SYNTAX(f->left) && f->left->data.synt == SYNTAX_COMMA) {
+            GLOBAL_VARS_TABLE[f->left->right->data.synt] = i_param;
+            i_param++;
+            f = f->left;
+        }
+        GLOBAL_VARS_TABLE[f->left->data.synt] = i_param;
+    } 
+
+    name_pair f_name = getStringVar(name);
+    EMIT_COMMENT("\n ; this is func named %.*s, k_params: %zu, sz(stack): %zu", f_name.len, f_name.s, GLOBAL_NAMES_NOW - 1, GLOBAL_FUNC_STACK_SIZE);
+    EMIT_TAG("func%zu", name);
     node_t *err = op2asm(op, file);
     return err;
 }

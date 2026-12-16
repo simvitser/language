@@ -57,6 +57,8 @@ size_t parseBuffer(char *buffer, const size_t buffer_len, String **arr);
 
 ssize_t getFileSize(int file_descriptor);
 
+bool isRussianLetter(const char *s);
+
 void say(const char *s, ...);
 #define SAY(s) system("festival -b '(voice_msu_ru_nsh_clunits)' '(SayText \"" s "\")' '(quit)'");
 #endif

@@ -1,49 +1,113 @@
-PUSH 7
+PUSH 2
 POP BX ; start of stack frame
 
+; now we start call func0
+
 PUSH 10
-PUSH 20
+PUSH BX
+PUSH 1
 ADD
-PUSH 30
-ADD
-PUSH 40
-ADD
-POP [3]
+POP CX
+POP [CX]
 CALL func0
-CALL func4
-CALL func5
-CALL func0
+PUSH AX
+OUT
 HLT
-
+; 
+ ; this is func named fib, k_params: 1, sz(stack): 1
 :func0
-PUSH 5
-POP [1]
-PUSH 6
-POP [2]
-PUSH [1]
-PUSH [2]
+PUSH BX
+PUSH 1
 ADD
-OUT
-RET
+POP CX
+PUSH [CX]
+; n
 
-:func4
-PUSH 4
-POP [1]
-PUSH 6
-POP [2]
-PUSH [1]
-PUSH [2]
-ADD
-OUT
+PUSH 1
+JE 1eq0x55ca637602c0
+PUSH 0
+JMP 2eq0x55ca637602c0
+:1eq0x55ca637602c0
+PUSH 1
+:2eq0x55ca637602c0
+PUSH 0
+JE if0x55ca63760260
+PUSH 1
+POP AX
 RET
-
-:func5
-PUSH 4
-POP [1]
-PUSH 6
-POP [2]
-PUSH [1]
-PUSH [2]
+:if0x55ca63760260
+PUSH BX
+PUSH 1
 ADD
-OUT
+POP CX
+PUSH [CX]
+; n
+
+PUSH 2
+JE 1eq0x55ca63760440
+PUSH 0
+JMP 2eq0x55ca63760440
+:1eq0x55ca63760440
+PUSH 1
+:2eq0x55ca63760440
+PUSH 0
+JE if0x55ca637603e0
+PUSH 1
+POP AX
+RET
+:if0x55ca637603e0
+; now we start call func0
+
+PUSH BX
+PUSH 1
+ADD
+POP CX
+PUSH [CX]
+; n
+
+PUSH 1
+SUB
+PUSH BX
+PUSH 2
+ADD
+POP CX
+POP [CX]
+PUSH BX
+PUSH 1
+ADD
+POP BX
+CALL func0
+PUSH BX
+PUSH -1
+ADD
+POP BX
+PUSH AX
+; now we start call func0
+
+PUSH BX
+PUSH 1
+ADD
+POP CX
+PUSH [CX]
+; n
+
+PUSH 2
+SUB
+PUSH BX
+PUSH 2
+ADD
+POP CX
+POP [CX]
+PUSH BX
+PUSH 1
+ADD
+POP BX
+CALL func0
+PUSH BX
+PUSH -1
+ADD
+POP BX
+PUSH AX
+ADD
+POP AX
 RET

@@ -1,6 +1,11 @@
-var x;
-in x;
-while (x > 0) {
-    out x;
-    in x;
+def fib(n) {
+    if (n == 1) {
+        return 1;
+    };
+    if (n == 2) {
+        return 1;
+    };
+    return call fib(n - 1) + call fib(n - 2);
 };
+
+out call fib(10);

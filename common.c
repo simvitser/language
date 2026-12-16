@@ -116,6 +116,12 @@ size_t parseBuffer(char *buffer, const size_t buffer_len, String **arr) {
     return arr_len;
 }
 
+bool isRussianLetter(const char *s) {
+    assert(s);
+
+    return *s == -48 || *s == -47;
+}
+
 void say(const char *s, ...) {
     char buffer[1000] = {};
     char tmp[1000] = {};
