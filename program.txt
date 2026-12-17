@@ -1,12 +1,8 @@
-var a;
-var b;
-var c;
 
 in a;
 in b;
 in c;
 
-var d;
 
 call countD();
 

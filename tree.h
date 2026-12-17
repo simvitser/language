@@ -35,6 +35,8 @@ void fprintTreeElement(FILE *file, const node_t *node);
 
 void treeDump(node_t *node);
 
+void treeDestroy(node_t *node);
+
 node_t* NewNode(nodeType_t type, treeElement_t data, node_t *left, node_t *right);
 node_t NewNodeStatic(nodeType_t type, treeElement_t data, node_t *left, node_t *right);
 

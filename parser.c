@@ -135,31 +135,22 @@ static size_t getNFuncLocalVars(size_t name) {
     return getNFuncParams(name) + _getNFuncLocalVarsReq(f);
 }
 
+ssize_t writeNode2asm(node_t *node, FILE *file) {
+    assert(node);
+    assert(file);
 
-ssize_t parseString(const char *s, FILE *file) {
-    assert(s);
-    
-    ssize_t n_tokens = tokenizeString(s);
-    if (n_tokens <= 0) {
-        printfError("Syntax error at %zd: %.20s\n", -n_tokens, s - n_tokens);
-        return n_tokens;
-    } else {
-        logOK("Success tokenizing, n_tokens = %zd", n_tokens);
-    }
-
-    node_t* ans = getTree(n_tokens);
-    treeDump(ans);
+    treeDump(node);
     for (size_t i = 0; i < STATIC_LEN(GLOBAL_FUNCS_TABLE); i++) {
         if (GLOBAL_FUNCS_TABLE[i]) treeDump(GLOBAL_FUNCS_TABLE[i]);
     }
 
-    if (!ans) return -1;
+    if (!node) return -1;
     
     logOK("Success parsing");
 
     fprintf(file, "PUSH %zd\nPOP BX ; start of stack frame\n\n", GLOBAL_NAMES_NOW);
 
-    node_t *err_node = op2asm(ans, file);
+    node_t *err_node = op2asm(node, file);
     if (err_node) {
         printfError("Error at node %p\n", err_node);
         logError("Error at node %p\n", err_node);
@@ -182,21 +173,35 @@ ssize_t parseString(const char *s, FILE *file) {
     return 1;
 }
 
+
+ssize_t parseString(const char *s, FILE *file) {
+    assert(s);
+    
+    ssize_t n_tokens = tokenizeString(s);
+    if (n_tokens <= 0) {
+        printfError("Syntax error at %zd: %.20s\n", -n_tokens, s - n_tokens);
+        return n_tokens;
+    } else {
+        logOK("Success tokenizing, n_tokens = %zd", n_tokens);
+    }
+
+    node_t* ans = getTree(n_tokens);
+    return writeNode2asm(ans, file);
+}
+
 static ssize_t tokenizeString(const char *s) {
     assert(s);
 
     ssize_t pos = 0;
     logInfo("now s: %.40s\n", s + pos);
     
-    ssize_t n_tokens = 0;
-
     while (s[pos] != '\0') {
         clearSpaces(s, &pos);
         if (s[pos] == '\0') break;
         
         ssize_t ans = -1;
 
-        if (isalpha(s[pos]))      ans = tokenizeWord(s, &pos);
+        if (isalpha(s[pos]) || s[pos] == '_' || isRussianLetter(s + pos))      ans = tokenizeWord(s, &pos);
         else if (isdigit(s[pos]) || s[pos] == '-' && isdigit(s[pos + 1])) ans = tokenizeDigits(s, &pos);
         else if (s[pos] != '\0')  ans = tokenizeSyntax(s, &pos);
         else                      ans = -pos;
@@ -206,7 +211,6 @@ static ssize_t tokenizeString(const char *s) {
         }
 
         logInfo("now s: %.40s\n", s + pos);
-        n_tokens++;
     }
 
     LOG("Parsed s: %s", s);
@@ -221,13 +225,13 @@ static ssize_t tokenizeString(const char *s) {
         );
     }
 
-    LOG("\nn_tokens: %zu", n_tokens);
+    LOG("\nn_tokens: %zu", GLOBAL_ARRAY_POS);
 
-    for (ssize_t i = 0; i < n_tokens; i++) {
+    for (ssize_t i = 0; i < GLOBAL_ARRAY_POS; i++) {
         logToken(i);
     }
 
-    return n_tokens;
+    return GLOBAL_ARRAY_POS;
 }
 
 static void clearSpaces(const char *s, ssize_t *pos) {
@@ -258,9 +262,14 @@ static ssize_t tokenizeWord(const char *s, ssize_t *pos) {
 
     int len = 0;
     const char *word = s + *pos;
-    while (isalpha(s[*pos]) || isdigit(s[*pos])) {
-        (*pos)++;
-        len++;
+    while (isalpha(s[*pos]) || isdigit(s[*pos]) || s[*pos] == '_' || isRussianLetter(s + *pos)) {
+        if (isalpha(s[*pos]) || isdigit(s[*pos]) || s[*pos] == '_') {
+            (*pos)++;
+            len++;
+        } else {
+            *pos += 2;
+            len += 2;
+        }
     }
 
     logInfo("now word: [%.*s], len = %d", len, word, len);
@@ -294,6 +303,11 @@ static ssize_t tokenizeSyntax(const char *s, ssize_t *pos) {
             logOK("Success parsed %s", grammar_syntax[i].s);
             // logToken(GLOBAL_ARRAY_POS);
             GLOBAL_ARRAY_POS++;
+            if (grammar_syntax[i].op == SYNTAX_FRB) {
+                GLOBAL_NODES_ARRAY[GLOBAL_ARRAY_POS] = NEW_STATIC_SYNTAX(SYNTAX_END, NULL, NULL);
+                GLOBAL_ARRAY_POS++;
+            }
+
             *pos += strlen(grammar_syntax[i].s);
             return *pos;
         }
@@ -323,11 +337,8 @@ static ssize_t tokenizeDigits(const char *s, ssize_t *pos) {
 
 
 const char *getStringSyntax(syntax_t val) {
-    if (val <= SYNTAX_END) {
-        for (size_t i = 0; i < STATIC_LEN(grammar_syntax); i++) {
-            if (grammar_syntax[i].op == val) return grammar_syntax[i].s;
-        }
-        return NULL;
+    for (size_t i = 0; i < STATIC_LEN(grammar_syntax); i++) {
+        if (grammar_syntax[i].op == val) return grammar_syntax[i].s;
     }
 
     for (size_t i = 0; i < STATIC_LEN(grammar_words); i++) {
@@ -1252,11 +1263,19 @@ static node_t *op2asm(node_t* node, FILE *file) {
     
     switch (op->data.synt) {
         case SYNTAX_VAR: {
-            name_pair tmp = getStringVar(op->left->data.var);
-            EMIT_COMMENT("var %.*s, id = %zu", tmp.len, tmp.s, GLOBAL_NAMES_NOW);
-            GLOBAL_VARS_TABLE[op->left->data.var] = GLOBAL_NAMES_NOW;
-            GLOBAL_NAMES_NOW++;
-            break;
+            if (IS_VAR(op->left)) {
+                name_pair tmp = getStringVar(op->left->data.var);
+                EMIT_COMMENT("var %.*s, id = %zu", tmp.len, tmp.s, GLOBAL_NAMES_NOW);
+                GLOBAL_VARS_TABLE[op->left->data.var] = GLOBAL_NAMES_NOW;
+                GLOBAL_NAMES_NOW++;
+                break;
+            } else {
+                name_pair tmp = getStringVar(op->left->left->data.var);
+                EMIT_COMMENT("var %.*s, id = %zu", tmp.len, tmp.s, GLOBAL_NAMES_NOW);
+                GLOBAL_VARS_TABLE[op->left->left->data.var] = GLOBAL_NAMES_NOW;
+                GLOBAL_NAMES_NOW++;
+                break;
+            }
         }
 
         case SYNTAX_ASIGN: {
@@ -1490,4 +1509,213 @@ static node_t *func2asm(size_t name, node_t* node, FILE *file) {
     EMIT_TAG("func%zu", name);
     node_t *err = op2asm(op, file);
     return err;
+}
+
+void treeWrite(node_t* node, FILE *file) {
+    assert(file);
+    if (!node) {
+        fprintf(file, "()");
+        return;
+    }
+    
+    if (IS_CONST(node)) {
+        fprintf(file, "%lg", node->data.value);
+        return;
+    }
+
+    if (IS_VAR(node)) {
+        name_pair name = getStringVar(node->data.var);
+        fprintf(file, "%.*s", name.len, name.s);
+        return;
+    }
+
+    switch (node->data.synt) {
+        case SYNTAX_VAR:
+            if (IS_VAR(node->left)) {
+                name_pair name = getStringVar(node->data.var);
+                fprintf(file, "(var(=(%.*s)(0)))", name.len, name.s);
+                return;
+            }
+            break;
+        case SYNTAX_CALL: {
+            fprintf(file, ";(call(");
+            treeWrite(node->right, file);
+            fprintf(file, ")(");
+            treeWrite(node->left, file);
+            fprintf(file, ")())()");
+            break;
+        }
+        case SYNTAX_DEF: {
+            size_t index = 0;
+            for (size_t i = 0; i < STATIC_LEN(GLOBAL_FUNCS_TABLE); i++) {
+                if (GLOBAL_FUNCS_TABLE[i] == node) {
+                    name_pair f = getStringVar(i);
+                    fprintf(file, "def(%.*s)(", f.len, f.s);
+                    treeWrite(node->left, file);
+                    fprintf(file, ")(");
+                    treeWrite(node->right, file);
+                    fprintf(file, ")");
+                    return;
+                }
+            }
+            fprintf(file, "\nERROR DEF\n\n\n");
+            return;
+        }
+        default: {
+            const char *s = getStringSyntax(node->data.synt);
+            if (!s) return;
+            fprintf(file, "%s(", s);
+            treeWrite(node->left, file);
+            fprintf(file, ")(");
+            treeWrite(node->right, file);
+            fprintf(file, ")");
+            break;
+        }
+    }
+}
+
+node_t* treeRead(const char *s, int *pos) {
+    assert(s);
+    assert(pos);
+
+    logInfo("start\n");
+
+    if (isdigit(s[*pos]) || s[*pos] == '-' && isdigit(s[*pos + 1])) {
+        char *ptr = NULL;
+        double n = strtod(s + *pos, &ptr);
+        logInfo("get n = %lg s[%.10s], shift = %zu\n", n, s + *pos, ptr - s - *pos);
+        *pos += ptr - s - *pos;
+        logInfo("new s[%.10s]\n", s + *pos);
+        return NEW_CONST(n);
+    }
+
+    const char *word = s + *pos;
+    int len = 0;
+
+    while (word[len] != ')' && word[len] != '(' && word[len] != '\n') len++;
+    if (!len) {
+        logInfo("get ()\n");
+        return NULL;
+    }
+    *pos += len;
+    logInfo("word = %.*s\n", len, word);
+
+    node_t *node = NULL;
+ 
+
+    for (size_t i = 0; i < STATIC_LEN(grammar_syntax_C); i++) {
+        if (len == strlen(grammar_syntax_C[i].s) && !strncmp(grammar_syntax_C[i].s, word, len)) {
+            node = NEW_SYNTAX(grammar_syntax_C[i].op, NULL, NULL);
+            break;
+        }
+    }
+
+    if (!node) {
+        for (size_t i = 0; i < STATIC_LEN(grammar_words_C); i++) {
+            if (len == strlen(grammar_words_C[i].s) && !strncmp(grammar_words_C[i].s, word, len)) {
+                node = NEW_SYNTAX(grammar_words_C[i].op, NULL, NULL);
+                break;
+            }
+        }
+    }
+    if (!node) {
+        size_t var = getIndexVar(word, len);
+        return NEW_VAR(var);
+    }
+
+    if (IS_SYNTAX(node)) {
+        switch (node->data.synt) {
+            case SYNTAX_CALL:
+                logInfo("%c == (\n", s[(*pos)++]);
+                word = s + *pos;
+                len = 0;
+                while (word[len] != ')' && word[len] != '(' && word[len] != '\n') len++;
+                if (!len) {
+                    printf("get ()\n");
+                    return NULL;
+                }
+                *pos += len;
+                logInfo("func name = %.*s\n", len, word);
+                logInfo("%c == )\n", s[(*pos)++]);
+                node->right = NEW_VAR(getIndexVar(word, len));
+                logInfo("%c == (\n", s[(*pos)++]);
+                node->left = treeRead(s, pos); // because of format
+                logInfo("end parse func at call\n");
+                logInfo("%c == )\n", s[(*pos)++]);
+                logInfo("%c == (\n", s[(*pos)++]);
+                logInfo("%c == )\n", s[(*pos)++]);
+                return node;
+            case SYNTAX_DEF:
+                logInfo("%c == (\n", s[(*pos)++]);
+                word = s + *pos;
+                len = 0;
+                while (word[len] != ')' && word[len] != '(' && word[len] != '\n') len++;
+                if (!len) {
+                    logInfo("get ()\n");
+                    return NULL;
+                }
+                *pos += len;
+
+                logInfo("func name = %.*s\n", len, word);
+                logInfo("%c == )\n", s[(*pos)++]);
+
+                GLOBAL_FUNCS_TABLE[getIndexVar(word, len)] = node;
+                logInfo("%c == (\n", s[(*pos)++]);
+                node->left = treeRead(s, pos);
+                logInfo("%c == )\n", s[(*pos)++]);
+                logInfo("%c == (\n", s[(*pos)++]);
+                node->right = treeRead(s, pos);
+                logInfo("%c == )\n", s[(*pos)++]);
+                logInfo("end parse func\n");
+                return node;
+            default:
+                break;
+        }
+    }
+
+    logInfo("%c == (\n", s[(*pos)++]);
+    node_t *left = treeRead(s, pos);
+    logInfo("%c == )\n", s[(*pos)++]);
+    logInfo("%c == (\n", s[(*pos)++]);
+    node_t *right = treeRead(s, pos);
+    logInfo("%c == )\n", s[(*pos)++]);
+
+    node->left = left;
+    node->right = right;
+
+    return node;
+}
+
+node_t *fixTree(node_t *node, node_t *parent) {
+    logInfo("start node %p\n", node);
+    if (!node) return NULL;
+
+    if (IS_SYNTAX(node)) {
+        if (node->data.synt == SYNTAX_END && 
+            IS_SYNTAX(node->left) && 
+            node->left->data.synt == SYNTAX_CALL &&
+            parent != NULL &&
+            IS_SYNTAX(parent) &&
+            parent->data.synt != SYNTAX_END)
+        {
+            logInfo("start optimize call\n");
+            node_t *call = node->left;
+            node->left = NULL;
+            treeDestroy(node);
+            return fixTree(call, parent);
+        }
+        if ((node->data.synt == SYNTAX_CALL || node->data.synt == SYNTAX_DEF) && node->left != NULL) {
+            node_t *tmp = node->left->left;
+            node->left->left = NULL;
+            treeDestroy(node->left);
+            node->left = tmp;
+            node->right = fixTree(node->right, node);
+            return node;
+        }
+    }
+
+    node->left = fixTree(node->left, node);
+    node->right = fixTree(node->right, node);
+
+    return node;
 }

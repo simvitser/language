@@ -14,6 +14,17 @@ typedef struct {
 const char *getStringSyntax(syntax_t val);
 name_pair getStringVar(size_t var);
 
+ssize_t CcodePrint(node_t* node, FILE *file);
+ssize_t ALCOcodePrint(node_t* node, FILE *file);
+
+void treeWrite(node_t* node, FILE *file);
+node_t* treeRead(const char *s, int *pos);
+
+ssize_t writeNode2asm(node_t *node, FILE *file);
+
+node_t *fixTree(node_t *node, node_t *parent);
+
+
 #define EMIT(command, ...) fprintf(file, command "\n", ##__VA_ARGS__)
 
 #define EMIT_COMMENT(comment, ...) EMIT("; " comment, ##__VA_ARGS__)

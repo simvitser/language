@@ -105,3 +105,15 @@ node_t NewNodeStatic(nodeType_t type, treeElement_t data, node_t *left, node_t *
 
     return node;
 }
+
+void treeDestroy(node_t *node) {
+    assert(node);
+
+    if (node->left) {
+        treeDestroy(node->left);
+    }
+    if (node->right) {
+        treeDestroy(node->right);
+    }
+    free(node);
+}

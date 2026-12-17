@@ -1,797 +1,107 @@
-<body style="background:#202020; color:#bbbbbb;"><pre>[main.c    ] [27  ] [main                       ] [19:10:12] [ INFO] ->  Start parsing: 
-def fib(n) {
-    if (n == 1) {
-        return 1;
-    };
-    if (n == 2) {
-        return 1;
-    };
-    return call fib(n - 1) + call fib(n - 2);
-};
-
-out call fib(10);
-
-
-
-[parser.c  ] [189 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: def fib(n) {
-    if (n == 1) {
-        r
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [def], len = 3
-[parser.c  ] [270 ] [tokenizeWord               ] [19:10:12] [   OK] ->  parsed as system word def
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  fib(n) {
-    if (n == 1) {
-        retu
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [fib], len = 3
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: (n) {
-    if (n == 1) {
-        return 1
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed (
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: n) {
-    if (n == 1) {
-        return 1;
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [n], len = 1
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: ) {
-    if (n == 1) {
-        return 1;
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed )
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  {
-    if (n == 1) {
-        return 1;
- 
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed {
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: 
-    if (n == 1) {
-        return 1;
-   
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [if], len = 2
-[parser.c  ] [270 ] [tokenizeWord               ] [19:10:12] [   OK] ->  parsed as system word if
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  (n == 1) {
-        return 1;
-    };
-   
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed (
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: n == 1) {
-        return 1;
-    };
-    i
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [n], len = 1
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  == 1) {
-        return 1;
-    };
-    if
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed ==
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  1) {
-        return 1;
-    };
-    if (n
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [306 ] [tokenizeDigits             ] [19:10:12] [ INFO] ->  tokenizeDigits
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: ) {
-        return 1;
-    };
-    if (n =
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed )
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  {
-        return 1;
-    };
-    if (n ==
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed {
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: 
-        return 1;
-    };
-    if (n == 2
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [return], len = 6
-[parser.c  ] [270 ] [tokenizeWord               ] [19:10:12] [   OK] ->  parsed as system word return
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  1;
-    };
-    if (n == 2) {
-        ret
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [306 ] [tokenizeDigits             ] [19:10:12] [ INFO] ->  tokenizeDigits
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: ;
-    };
-    if (n == 2) {
-        retur
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed ;
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: 
-    };
-    if (n == 2) {
-        return
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed }
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: ;
-    if (n == 2) {
-        return 1;
-  
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed ;
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: 
-    if (n == 2) {
-        return 1;
-   
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [if], len = 2
-[parser.c  ] [270 ] [tokenizeWord               ] [19:10:12] [   OK] ->  parsed as system word if
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  (n == 2) {
-        return 1;
-    };
-   
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed (
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: n == 2) {
-        return 1;
-    };
-    r
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [n], len = 1
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  == 2) {
-        return 1;
-    };
-    re
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed ==
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  2) {
-        return 1;
-    };
-    retur
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [306 ] [tokenizeDigits             ] [19:10:12] [ INFO] ->  tokenizeDigits
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: ) {
-        return 1;
-    };
-    return 
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed )
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  {
-        return 1;
-    };
-    return c
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed {
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: 
-        return 1;
-    };
-    return cal
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [return], len = 6
-[parser.c  ] [270 ] [tokenizeWord               ] [19:10:12] [   OK] ->  parsed as system word return
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  1;
-    };
-    return call fib(n - 1) + 
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [306 ] [tokenizeDigits             ] [19:10:12] [ INFO] ->  tokenizeDigits
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: ;
-    };
-    return call fib(n - 1) + ca
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed ;
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: 
-    };
-    return call fib(n - 1) + cal
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed }
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: ;
-    return call fib(n - 1) + call fib(
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed ;
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: 
-    return call fib(n - 1) + call fib(n
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [return], len = 6
-[parser.c  ] [270 ] [tokenizeWord               ] [19:10:12] [   OK] ->  parsed as system word return
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  call fib(n - 1) + call fib(n - 2);
-};
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [call], len = 4
-[parser.c  ] [270 ] [tokenizeWord               ] [19:10:12] [   OK] ->  parsed as system word call
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  fib(n - 1) + call fib(n - 2);
-};
-
-out c
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [fib], len = 3
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: (n - 1) + call fib(n - 2);
-};
-
-out call 
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed (
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: n - 1) + call fib(n - 2);
-};
-
-out call f
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [n], len = 1
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  - 1) + call fib(n - 2);
-};
-
-out call fi
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed -
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  1) + call fib(n - 2);
-};
-
-out call fib(
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [306 ] [tokenizeDigits             ] [19:10:12] [ INFO] ->  tokenizeDigits
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: ) + call fib(n - 2);
-};
-
-out call fib(10
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed )
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  + call fib(n - 2);
-};
-
-out call fib(10)
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed +
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  call fib(n - 2);
-};
-
-out call fib(10);
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [call], len = 4
-[parser.c  ] [270 ] [tokenizeWord               ] [19:10:12] [   OK] ->  parsed as system word call
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  fib(n - 2);
-};
-
-out call fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [fib], len = 3
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: (n - 2);
-};
-
-out call fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed (
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: n - 2);
-};
-
-out call fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [n], len = 1
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  - 2);
-};
-
-out call fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed -
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  2);
-};
-
-out call fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [306 ] [tokenizeDigits             ] [19:10:12] [ INFO] ->  tokenizeDigits
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: );
-};
-
-out call fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed )
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: ;
-};
-
-out call fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed ;
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: 
-};
-
-out call fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed }
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: ;
-
-out call fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed ;
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: 
-
-out call fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [out], len = 3
-[parser.c  ] [270 ] [tokenizeWord               ] [19:10:12] [   OK] ->  parsed as system word out
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  call fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [call], len = 4
-[parser.c  ] [270 ] [tokenizeWord               ] [19:10:12] [   OK] ->  parsed as system word call
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s:  fib(10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [255 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  tokenizeWord
-[parser.c  ] [266 ] [tokenizeWord               ] [19:10:12] [ INFO] ->  now word: [fib], len = 3
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: (10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed (
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: 10);
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [306 ] [tokenizeDigits             ] [19:10:12] [ INFO] ->  tokenizeDigits
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: );
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed )
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: ;
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-[parser.c  ] [285 ] [tokenizeSyntax             ] [19:10:12] [ INFO] ->  tokenizeSyntax
-[parser.c  ] [294 ] [tokenizeSyntax             ] [19:10:12] [   OK] ->  Success parsed ;
-[parser.c  ] [208 ] [tokenizeString             ] [19:10:12] [ INFO] ->  now s: 
-
-
-
-[parser.c  ] [234 ] [clearSpaces                ] [19:10:12] [ INFO] ->  clearSpaces
-Parsed s: def fib(n) {
-    if (n == 1) {
-        return 1;
-    };
-    if (n == 2) {
-        return 1;
-    };
-    return call fib(n - 1) + call fib(n - 2);
-};
-
-out call fib(10);
-
-
-names: 2
-0 - [fib] len = 3
-1 - [n] len = 1
-
-n_tokens: 56
-token[0] = {
-    type = syntax
-    data = def[23]
+<body style="background:#202020; color:#bbbbbb;"><pre>[main.c    ] [27  ] [main                       ] [13:23:03] [ INFO] ->  Start parsing: 
+собутыльник Гоша(пиво) {
+    горит_ли (пиво налито_ровно 1) {
+        выблевать 1 епта
+    }
+    горит_ли (пиво налито_ровно 2) {
+        выблевать 1 епта
+    }
+    выблевать позвать Гоша(пиво отлить 1) долить позвать Гоша(пиво отлить 2) епта
 }
-token[1] = {
-    type = var
-    data = fib[var_0]
-}
-token[2] = {
-    type = syntax
-    data = ([11]
-}
-token[3] = {
-    type = var
-    data = n[var_1]
-}
-token[4] = {
-    type = syntax
-    data = )[12]
-}
-token[5] = {
-    type = syntax
-    data = {[13]
-}
-token[6] = {
-    type = syntax
-    data = if[18]
-}
-token[7] = {
-    type = syntax
-    data = ([11]
-}
-token[8] = {
-    type = var
-    data = n[var_1]
-}
-token[9] = {
-    type = syntax
-    data = ==[10]
-}
-token[10] = {
-    type = const
-    data = 0
-}
-token[11] = {
-    type = syntax
-    data = )[12]
-}
-token[12] = {
-    type = syntax
-    data = {[13]
-}
-token[13] = {
-    type = syntax
-    data = return[25]
-}
-token[14] = {
-    type = const
-    data = 0
-}
-token[15] = {
-    type = syntax
-    data = ;[17]
-}
-token[16] = {
-    type = syntax
-    data = }[14]
-}
-token[17] = {
-    type = syntax
-    data = ;[17]
-}
-token[18] = {
-    type = syntax
-    data = if[18]
-}
-token[19] = {
-    type = syntax
-    data = ([11]
-}
-token[20] = {
-    type = var
-    data = n[var_1]
-}
-token[21] = {
-    type = syntax
-    data = ==[10]
-}
-token[22] = {
-    type = const
-    data = 0
-}
-token[23] = {
-    type = syntax
-    data = )[12]
-}
-token[24] = {
-    type = syntax
-    data = {[13]
-}
-token[25] = {
-    type = syntax
-    data = return[25]
-}
-token[26] = {
-    type = const
-    data = 0
-}
-token[27] = {
-    type = syntax
-    data = ;[17]
-}
-token[28] = {
-    type = syntax
-    data = }[14]
-}
-token[29] = {
-    type = syntax
-    data = ;[17]
-}
-token[30] = {
-    type = syntax
-    data = return[25]
-}
-token[31] = {
-    type = syntax
-    data = call[24]
-}
-token[32] = {
-    type = var
-    data = fib[var_0]
-}
-token[33] = {
-    type = syntax
-    data = ([11]
-}
-token[34] = {
-    type = var
-    data = n[var_1]
-}
-token[35] = {
-    type = syntax
-    data = -[1]
-}
-token[36] = {
-    type = const
-    data = 0
-}
-token[37] = {
-    type = syntax
-    data = )[12]
-}
-token[38] = {
-    type = syntax
-    data = +[0]
-}
-token[39] = {
-    type = syntax
-    data = call[24]
-}
-token[40] = {
-    type = var
-    data = fib[var_0]
-}
-token[41] = {
-    type = syntax
-    data = ([11]
-}
-token[42] = {
-    type = var
-    data = n[var_1]
-}
-token[43] = {
-    type = syntax
-    data = -[1]
-}
-token[44] = {
-    type = const
-    data = 0
-}
-token[45] = {
-    type = syntax
-    data = )[12]
-}
-token[46] = {
-    type = syntax
-    data = ;[17]
-}
-token[47] = {
-    type = syntax
-    data = }[14]
-}
-token[48] = {
-    type = syntax
-    data = ;[17]
-}
-token[49] = {
-    type = syntax
-    data = out[20]
-}
-token[50] = {
-    type = syntax
-    data = call[24]
-}
-token[51] = {
-    type = var
-    data = fib[var_0]
-}
-token[52] = {
-    type = syntax
-    data = ([11]
-}
-token[53] = {
-    type = const
-    data = 0
-}
-token[54] = {
-    type = syntax
-    data = )[12]
-}
-token[55] = {
-    type = syntax
-    data = ;[17]
-}
-[parser.c  ] [147 ] [parseString                ] [19:10:12] [   OK] ->  Success tokenizing, n_tokens = 56
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 1
-[parser.c  ] [1203] [getVar                     ] [19:10:12] [   OK] ->  parsed var from pos 2
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 3
-[parser.c  ] [1203] [getVar                     ] [19:10:12] [   OK] ->  parsed var from pos 4
-[parser.c  ] [996 ] [getAdd                     ] [19:10:12] [ INFO] ->  start parsing add
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 8
-[parser.c  ] [1203] [getVar                     ] [19:10:12] [   OK] ->  parsed var from pos 9
-[parser.c  ] [996 ] [getAdd                     ] [19:10:12] [ INFO] ->  start parsing add
-[parser.c  ] [760 ] [getRet                     ] [19:10:12] [ INFO] ->  Try to parse ret from pos 13
-[parser.c  ] [768 ] [getRet                     ] [19:10:12] [   OK] ->  parsed ret from pos 14
-[parser.c  ] [996 ] [getAdd                     ] [19:10:12] [ INFO] ->  start parsing add
-[parser.c  ] [760 ] [getRet                     ] [19:10:12] [ INFO] ->  Try to parse ret from pos 16
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 16
-[parser.c  ] [996 ] [getAdd                     ] [19:10:12] [ INFO] ->  start parsing add
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 20
-[parser.c  ] [1203] [getVar                     ] [19:10:12] [   OK] ->  parsed var from pos 21
-[parser.c  ] [996 ] [getAdd                     ] [19:10:12] [ INFO] ->  start parsing add
-[parser.c  ] [760 ] [getRet                     ] [19:10:12] [ INFO] ->  Try to parse ret from pos 25
-[parser.c  ] [768 ] [getRet                     ] [19:10:12] [   OK] ->  parsed ret from pos 26
-[parser.c  ] [996 ] [getAdd                     ] [19:10:12] [ INFO] ->  start parsing add
-[parser.c  ] [760 ] [getRet                     ] [19:10:12] [ INFO] ->  Try to parse ret from pos 28
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 28
-[parser.c  ] [760 ] [getRet                     ] [19:10:12] [ INFO] ->  Try to parse ret from pos 30
-[parser.c  ] [768 ] [getRet                     ] [19:10:12] [   OK] ->  parsed ret from pos 31
-[parser.c  ] [996 ] [getAdd                     ] [19:10:12] [ INFO] ->  start parsing add
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 32
-[parser.c  ] [1203] [getVar                     ] [19:10:12] [   OK] ->  parsed var from pos 33
-[parser.c  ] [854 ] [getParams                  ] [19:10:12] [ INFO] ->  Start parsing params of call func, cur_pos: 
 
-token[34] = {
-    type = var
-    data = n[var_1]
-}
-[parser.c  ] [996 ] [getAdd                     ] [19:10:12] [ INFO] ->  start parsing add
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 34
-[parser.c  ] [1203] [getVar                     ] [19:10:12] [   OK] ->  parsed var from pos 35
-[parser.c  ] [892 ] [getParams                  ] [19:10:12] [   OK] ->  parsed params ok
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 40
-[parser.c  ] [1203] [getVar                     ] [19:10:12] [   OK] ->  parsed var from pos 41
-[parser.c  ] [854 ] [getParams                  ] [19:10:12] [ INFO] ->  Start parsing params of call func, cur_pos: 
+рюмка пиво епта
+купить пиво епта_нах
+пропить позвать Гоша(пиво) епта
 
-token[42] = {
-    type = var
-    data = n[var_1]
-}
-[parser.c  ] [996 ] [getAdd                     ] [19:10:12] [ INFO] ->  start parsing add
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 42
-[parser.c  ] [1203] [getVar                     ] [19:10:12] [   OK] ->  parsed var from pos 43
-[parser.c  ] [892 ] [getParams                  ] [19:10:12] [   OK] ->  parsed params ok
-[parser.c  ] [760 ] [getRet                     ] [19:10:12] [ INFO] ->  Try to parse ret from pos 47
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 47
-[parser.c  ] [996 ] [getAdd                     ] [19:10:12] [ INFO] ->  start parsing add
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 51
-[parser.c  ] [1203] [getVar                     ] [19:10:12] [   OK] ->  parsed var from pos 52
-[parser.c  ] [854 ] [getParams                  ] [19:10:12] [ INFO] ->  Start parsing params of call func, cur_pos: 
 
-token[53] = {
-    type = const
-    data = 0
-}
-[parser.c  ] [996 ] [getAdd                     ] [19:10:12] [ INFO] ->  start parsing add
-[parser.c  ] [892 ] [getParams                  ] [19:10:12] [   OK] ->  parsed params ok
-[parser.c  ] [760 ] [getRet                     ] [19:10:12] [ INFO] ->  Try to parse ret from pos 56
-[parser.c  ] [1198] [getVar                     ] [19:10:12] [ INFO] ->  Try to parse var from pos 56
-[tree.c    ] [21  ] [treeDump                   ] [19:10:12] [ INFO] ->  --TREE-DUMP--
-[tree.c    ] [41  ] [treeDump                   ] [19:10:12] [ INFO] ->  <img height=400 src="gr0.png">
-[tree.c    ] [45  ] [treeDump                   ] [19:10:12] [ INFO] ->  --END-TREE-DUMP--
-[tree.c    ] [21  ] [treeDump                   ] [19:10:12] [ INFO] ->  --TREE-DUMP--
-[tree.c    ] [41  ] [treeDump                   ] [19:10:12] [ INFO] ->  <img height=400 src="gr1.png">
-[tree.c    ] [45  ] [treeDump                   ] [19:10:12] [ INFO] ->  --END-TREE-DUMP--
-[parser.c  ] [158 ] [parseString                ] [19:10:12] [   OK] ->  Success parsing
-[parser.c  ] [1244] [op2asm                     ] [19:10:12] [ INFO] ->  start op2asm[0x55ca637607a0]
-[parser.c  ] [1244] [op2asm                     ] [19:10:12] [ INFO] ->  start op2asm[0x55ca63760880]
-[parser.c  ] [169 ] [parseString                ] [19:10:12] [   OK] ->  Successful asm
-[parser.c  ] [1463] [func2asm                   ] [19:10:12] [ INFO] ->  start func2asm[0x55ca637601a0]
-[parser.c  ] [1244] [op2asm                     ] [19:10:12] [ INFO] ->  start op2asm[0x55ca637603c0]
-[parser.c  ] [1244] [op2asm                     ] [19:10:12] [ INFO] ->  start op2asm[0x55ca63760380]
-[parser.c  ] [1244] [op2asm                     ] [19:10:12] [ INFO] ->  start op2asm[0x55ca63760540]
-[parser.c  ] [1244] [op2asm                     ] [19:10:12] [ INFO] ->  start op2asm[0x55ca63760500]
-[parser.c  ] [1244] [op2asm                     ] [19:10:12] [ INFO] ->  start op2asm[0x55ca63760760]
-[parser.c  ] [179 ] [parseString                ] [19:10:12] [   OK] ->  Successful asm func named fib
+
+[parser.c  ] [1581] [treeRead                   ] [13:23:03] [ INFO] ->  start
+
+[parser.c  ] [1601] [treeRead                   ] [13:23:03] [ INFO] ->  word = ;
+
+[parser.c  ] [1676] [treeRead                   ] [13:23:03] [ INFO] ->  ( == (
+
+[parser.c  ] [1581] [treeRead                   ] [13:23:03] [ INFO] ->  start
+
+[parser.c  ] [1601] [treeRead                   ] [13:23:03] [ INFO] ->  word = ;
+
+[parser.c  ] [1676] [treeRead                   ] [13:23:03] [ INFO] ->  ( == (
+
+[parser.c  ] [1581] [treeRead                   ] [13:23:03] [ INFO] ->  start
+
+[parser.c  ] [1601] [treeRead                   ] [13:23:03] [ INFO] ->  word = call
+
+[parser.c  ] [1629] [treeRead                   ] [13:23:03] [ INFO] ->  ( == (
+
+[parser.c  ] [1638] [treeRead                   ] [13:23:03] [ INFO] ->  func name = main
+
+[parser.c  ] [1639] [treeRead                   ] [13:23:03] [ INFO] ->  ) == )
+
+[parser.c  ] [1641] [treeRead                   ] [13:23:03] [ INFO] ->  ( == (
+
+[parser.c  ] [1581] [treeRead                   ] [13:23:03] [ INFO] ->  start
+
+[parser.c  ] [1597] [treeRead                   ] [13:23:03] [ INFO] ->  get ()
+
+[parser.c  ] [1643] [treeRead                   ] [13:23:03] [ INFO] ->  end parse func at call
+
+[parser.c  ] [1644] [treeRead                   ] [13:23:03] [ INFO] ->  ( == )
+
+[parser.c  ] [1645] [treeRead                   ] [13:23:03] [ INFO] ->  ) == (
+
+[parser.c  ] [1646] [treeRead                   ] [13:23:03] [ INFO] ->  ) == )
+
+[parser.c  ] [1678] [treeRead                   ] [13:23:03] [ INFO] ->  ( == )
+
+[parser.c  ] [1679] [treeRead                   ] [13:23:03] [ INFO] ->  ) == (
+
+[parser.c  ] [1581] [treeRead                   ] [13:23:03] [ INFO] ->  start
+
+[parser.c  ] [1597] [treeRead                   ] [13:23:03] [ INFO] ->  get ()
+
+[parser.c  ] [1681] [treeRead                   ] [13:23:03] [ INFO] ->  ) == )
+
+[parser.c  ] [1678] [treeRead                   ] [13:23:03] [ INFO] ->  ( == )
+
+[parser.c  ] [1679] [treeRead                   ] [13:23:03] [ INFO] ->  ) == (
+
+[parser.c  ] [1581] [treeRead                   ] [13:23:03] [ INFO] ->  start
+
+[parser.c  ] [1597] [treeRead                   ] [13:23:03] [ INFO] ->  get ()
+
+[parser.c  ] [1681] [treeRead                   ] [13:23:03] [ INFO] ->  ) == )
+
+[tree.c    ] [21  ] [treeDump                   ] [13:23:03] [ INFO] ->  --TREE-DUMP--
+[tree.c    ] [41  ] [treeDump                   ] [13:23:03] [ INFO] ->  <img height=400 src="gr0.png">
+[tree.c    ] [45  ] [treeDump                   ] [13:23:03] [ INFO] ->  --END-TREE-DUMP--
+[parser.c  ] [1690] [fixTree                    ] [13:23:03] [ INFO] ->  start node 0x7c2131de0730
+
+[parser.c  ] [1690] [fixTree                    ] [13:23:03] [ INFO] ->  start node 0x7c2131de0760
+
+[parser.c  ] [1690] [fixTree                    ] [13:23:03] [ INFO] ->  start node 0x7c2131de0790
+
+[parser.c  ] [1690] [fixTree                    ] [13:23:03] [ INFO] ->  start node (nil)
+
+[parser.c  ] [1690] [fixTree                    ] [13:23:03] [ INFO] ->  start node 0x7c2131de07c0
+
+[parser.c  ] [1690] [fixTree                    ] [13:23:03] [ INFO] ->  start node (nil)
+
+[parser.c  ] [1690] [fixTree                    ] [13:23:03] [ INFO] ->  start node (nil)
+
+[parser.c  ] [1690] [fixTree                    ] [13:23:03] [ INFO] ->  start node (nil)
+
+[parser.c  ] [1690] [fixTree                    ] [13:23:03] [ INFO] ->  start node (nil)
+
+[tree.c    ] [21  ] [treeDump                   ] [13:23:03] [ INFO] ->  --TREE-DUMP--
+[tree.c    ] [41  ] [treeDump                   ] [13:23:03] [ INFO] ->  <img height=400 src="gr1.png">
+[tree.c    ] [45  ] [treeDump                   ] [13:23:03] [ INFO] ->  --END-TREE-DUMP--
+[tree.c    ] [21  ] [treeDump                   ] [13:23:03] [ INFO] ->  --TREE-DUMP--
+[tree.c    ] [41  ] [treeDump                   ] [13:23:03] [ INFO] ->  <img height=400 src="gr2.png">
+[tree.c    ] [45  ] [treeDump                   ] [13:23:03] [ INFO] ->  --END-TREE-DUMP--
+[parser.c  ] [149 ] [writeNode2asm              ] [13:23:03] [   OK] ->  Success parsing
+[parser.c  ] [1255] [op2asm                     ] [13:23:03] [ INFO] ->  start op2asm[0x7c2131de0730]
+[parser.c  ] [156 ] [writeNode2asm              ] [13:23:03] [ERROR] ->  Error at node 0x7c2131de0730
+
+[tree.c    ] [21  ] [treeDump                   ] [13:23:03] [ INFO] ->  --TREE-DUMP--
+[tree.c    ] [41  ] [treeDump                   ] [13:23:03] [ INFO] ->  <img height=400 src="gr3.png">
+[tree.c    ] [45  ] [treeDump                   ] [13:23:03] [ INFO] ->  --END-TREE-DUMP--
