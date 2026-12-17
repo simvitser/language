@@ -49,9 +49,17 @@ int main(const int argc, const char *argv[]) {
 
     writeNode2asm(rodya_tree, file);
 
-    treeWrite(rodya_tree, stdout);
+    FILE *file_write = fopen("treedumpRodya.txt", "w");
+    if (!file_write) {
+        printfError("Can't open a file\n");
+        return 1;
+    }
+
+    treeWrite(rodya_tree, NULL, file_write);
 
     treeDestroy(rodya_tree);
+    fclose(file);
+    fclose(file_write);
     free(buffer);
     free(rodya);
 }

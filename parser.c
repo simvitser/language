@@ -1511,10 +1511,10 @@ static node_t *func2asm(size_t name, node_t* node, FILE *file) {
     return err;
 }
 
-void treeWrite(node_t* node, FILE *file) {
+void treeWrite(node_t* node, node_t* parent, FILE *file) {
     assert(file);
+
     if (!node) {
-        fprintf(file, "()");
         return;
     }
     
@@ -1533,17 +1533,28 @@ void treeWrite(node_t* node, FILE *file) {
         case SYNTAX_VAR:
             if (IS_VAR(node->left)) {
                 name_pair name = getStringVar(node->data.var);
-                fprintf(file, "(var(=(%.*s)(0)))", name.len, name.s);
+                printf("test %.*s\n", name.len, name.s);
+                fprintf(file, "var(=(%.*s)(0))", name.len, name.s);
                 return;
             }
             break;
         case SYNTAX_CALL: {
-            fprintf(file, ";(call(");
-            treeWrite(node->right, file);
+            if (!(IS_SYNTAX(parent) && parent->data.synt == SYNTAX_END)) {
+                fprintf(file, ";(");
+            }
+            fprintf(file, "call(");
+            if (node->right) {
+                fprintf(file, ";(");
+                treeWrite(node->right, node, file);
+                fprintf(file, ")()");
+            }
             fprintf(file, ")(");
-            treeWrite(node->left, file);
-            fprintf(file, ")())()");
-            break;
+            treeWrite(node->left, node, file);
+            fprintf(file, ")()");
+            if (!(IS_SYNTAX(parent) && parent->data.synt == SYNTAX_END)) {
+                fprintf(file, ")()");
+            }
+            return;
         }
         case SYNTAX_DEF: {
             size_t index = 0;
@@ -1551,9 +1562,13 @@ void treeWrite(node_t* node, FILE *file) {
                 if (GLOBAL_FUNCS_TABLE[i] == node) {
                     name_pair f = getStringVar(i);
                     fprintf(file, "def(%.*s)(", f.len, f.s);
-                    treeWrite(node->left, file);
+                    if (node->left) {
+                        fprintf(file, "var(");
+                        treeWrite(node->left, node, file);
+                        fprintf(file, ")()");
+                    }
                     fprintf(file, ")(");
-                    treeWrite(node->right, file);
+                    treeWrite(node->right, node, file);
                     fprintf(file, ")");
                     return;
                 }
@@ -1561,17 +1576,15 @@ void treeWrite(node_t* node, FILE *file) {
             fprintf(file, "\nERROR DEF\n\n\n");
             return;
         }
-        default: {
-            const char *s = getStringSyntax(node->data.synt);
-            if (!s) return;
-            fprintf(file, "%s(", s);
-            treeWrite(node->left, file);
-            fprintf(file, ")(");
-            treeWrite(node->right, file);
-            fprintf(file, ")");
-            break;
-        }
+        default: break; 
     }
+    const char *s = getStringSyntax(node->data.synt);
+    if (!s) return;
+    fprintf(file, "%s(", s);
+    treeWrite(node->left, node, file);
+    fprintf(file, ")(");
+    treeWrite(node->right, node, file);
+    fprintf(file, ")");
 }
 
 node_t* treeRead(const char *s, int *pos) {

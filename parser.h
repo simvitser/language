@@ -17,7 +17,7 @@ name_pair getStringVar(size_t var);
 ssize_t CcodePrint(node_t* node, FILE *file);
 ssize_t ALCOcodePrint(node_t* node, FILE *file);
 
-void treeWrite(node_t* node, FILE *file);
+void treeWrite(node_t* node, node_t *parent, FILE *file);
 node_t* treeRead(const char *s, int *pos);
 
 ssize_t writeNode2asm(node_t *node, FILE *file);

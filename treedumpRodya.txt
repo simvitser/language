@@ -1,0 +1,1 @@
+;(call(main)()())(;(def(SixtySix)(var(a)())(;(var(=(c)(sqrt(a)(0.5)))())(;(if(-(a)(1))(;(=(a)(*(a)(;(call(SixtySix)(;(-(a)(1))())())())))()))(;(return(a)())()))))(;(def(main)()(;(out(+(;(call(SixtySix)(;(5)())())())(7))())(;(return(0)())())))()))
