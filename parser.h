@@ -3,7 +3,7 @@
 
 #include "tree.h"
 
-ssize_t parseString(const char *s, FILE *file);
+node_t* parseString(const char *s, FILE *file);
 
 typedef struct {
     const char *s;
@@ -24,6 +24,7 @@ ssize_t writeNode2asm(node_t *node, FILE *file);
 
 node_t *fixTree(node_t *node, node_t *parent);
 
+void generateCode(node_t *node, FILE *file);
 
 #define EMIT(command, ...) fprintf(file, command "\n", ##__VA_ARGS__)
 

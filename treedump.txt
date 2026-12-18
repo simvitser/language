@@ -1,0 +1,1 @@
+;(call(main)()())(;(def(main)()(;(var(=(pivo)(0))())(;(=(pivo)(10))(;(out(;(call(fib)(;(pivo)())())())())(;(return()())())))))(;(def(fib)(var(pivo)())(;(if(hui(pivo)(1))(;(return(1)())()))(;(if(hui(pivo)(2))(;(return(1)())()))(;(return(+(;(call(fib)(;(-(pivo)(1))())())())(;(call(fib)(;(-(pivo)(2))())())()))())()))))()))

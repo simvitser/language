@@ -51,8 +51,6 @@ static const syntax_pair grammar_syntax[] = {
     {">",  SYNTAX_MORE},
     {"<",  SYNTAX_LESS},
     {"!=", SYNTAX_NOT_EQUAL},
-    {"==", SYNTAX_EQUAL},
-
     {"(",  SYNTAX_LB},
     {")",  SYNTAX_RB},
     {"{",  SYNTAX_FLB},
@@ -64,6 +62,7 @@ static const syntax_pair grammar_syntax[] = {
 
 static const syntax_pair grammar_words[] = { 
     {"if",     SYNTAX_IF},
+    {"hui", SYNTAX_EQUAL},
     {"while",  SYNTAX_WHILE},
     {"out",    SYNTAX_OUT},
     {"in",     SYNTAX_IN},

@@ -30,6 +30,8 @@ static size_t    GLOBAL_NAMES_NOW = 0;
 static size_t    GLOBAL_ARRAY_POS = 0;
 static size_t    GLOBAL_FUNC_STACK_SIZE = 0;
 
+static size_t    GLOBAL_SHIFT_WHEN_GENERATE_CODE = 0;
+
 #define syntaxErrorParse(pos, expected, get) \
         printfError("Syntax error at pos: %zd, expected: %s get: %s in function %s\n", \
                     pos, \
@@ -71,7 +73,6 @@ static ssize_t tokenizeSyntax(const char *s, ssize_t *pos);
 static ssize_t tokenizeDigits(const char *s, ssize_t *pos);
 
 static size_t getIndexVar(const char *var_name, const int len);
-
 
 static node_t* getTree(ssize_t n_tokens);
 
@@ -174,19 +175,19 @@ ssize_t writeNode2asm(node_t *node, FILE *file) {
 }
 
 
-ssize_t parseString(const char *s, FILE *file) {
+node_t* parseString(const char *s, FILE *file) {
     assert(s);
     
     ssize_t n_tokens = tokenizeString(s);
     if (n_tokens <= 0) {
         printfError("Syntax error at %zd: %.20s\n", -n_tokens, s - n_tokens);
-        return n_tokens;
+        return NULL;
     } else {
         logOK("Success tokenizing, n_tokens = %zd", n_tokens);
     }
 
     node_t* ans = getTree(n_tokens);
-    return writeNode2asm(ans, file);
+    return ans;
 }
 
 static ssize_t tokenizeString(const char *s) {
@@ -335,6 +336,16 @@ static ssize_t tokenizeDigits(const char *s, ssize_t *pos) {
 }
 
 
+const char *getStringSyntaxAlco(syntax_t val) {
+    for (size_t i = 0; i < STATIC_LEN(grammar_syntax_ALCO); i++) {
+        if (grammar_syntax_ALCO[i].op == val) return grammar_syntax_ALCO[i].s;
+    }
+
+    for (size_t i = 0; i < STATIC_LEN(grammar_words_ALCO); i++) {
+        if (grammar_words_ALCO[i].op == val) return grammar_words_ALCO[i].s;
+    }
+    return NULL;
+}
 
 const char *getStringSyntax(syntax_t val) {
     for (size_t i = 0; i < STATIC_LEN(grammar_syntax); i++) {
@@ -1281,8 +1292,7 @@ static node_t *op2asm(node_t* node, FILE *file) {
         case SYNTAX_ASIGN: {
             node_t *ans = math2asm(op->right, file);
             if (ans) return ans;
-            // fprintf(file, "POP [%zd]\n", op->left->data.var);
-            // EMIT_POP("[%zd]", op->left->data.var);
+            EMIT_COMMENT("... = ... (asign)");
             if (GLOBAL_VARS_TABLE[op->left->data.var]) {
                 EMIT_POP_BX_SHIFT("%zd", GLOBAL_VARS_TABLE[op->left->data.var])
             } else {
@@ -1313,30 +1323,22 @@ static node_t *op2asm(node_t* node, FILE *file) {
         case SYNTAX_IF: {
             node_t *ans = math2asm(op->left,  file);
             if (ans) return ans;
-            // fprintf(file, "PUSH 0\n");
-            // fprintf(file, "JE if%p\n", op);
             EMIT_PUSH("0");
             EMIT_JE("if%p", op);
             ans = op2asm(op->right, file);
             if (ans) return ans;
             EMIT_TAG("if%p", op);
-            // fprintf(file, ":if%p\n", op);
             break;
         }
 
         case SYNTAX_WHILE: {
             EMIT_TAG("while1%p", op);
-            // fprintf(file, ":while1%p\n", op);
             node_t *ans = math2asm(op->left,  file);
             if (ans) return ans;
-            // fprintf(file, "PUSH 0\n");
-            // fprintf(file, "JE while2%p\n", op);
             EMIT_PUSH("0");
             EMIT_JE("while2%p", op);
             ans = op2asm(op->right, file);
             if (ans) return ans;
-            // fprintf(file, "JMP while1%p\n", op);
-            // fprintf(file, ":while2%p\n", op);
             EMIT_JMP("while1%p", op);
             EMIT_TAG("while2%p", op);
             break;
@@ -1349,7 +1351,6 @@ static node_t *op2asm(node_t* node, FILE *file) {
         }
 
         case SYNTAX_RET: 
-            // fprintf(file, "RET\n");
             if (op->left) {
                 node_t *ans = math2asm(op->left, file);
                 if (ans) return ans;
@@ -1511,6 +1512,8 @@ static node_t *func2asm(size_t name, node_t* node, FILE *file) {
     return err;
 }
 
+
+
 void treeWrite(node_t* node, node_t* parent, FILE *file) {
     assert(file);
 
@@ -1532,9 +1535,9 @@ void treeWrite(node_t* node, node_t* parent, FILE *file) {
     switch (node->data.synt) {
         case SYNTAX_VAR:
             if (IS_VAR(node->left)) {
-                name_pair name = getStringVar(node->data.var);
+                name_pair name = getStringVar(node->left->data.var);
                 printf("test %.*s\n", name.len, name.s);
-                fprintf(file, "var(=(%.*s)(0))", name.len, name.s);
+                fprintf(file, "var(=(%.*s)(0))()", name.len, name.s);
                 return;
             }
             break;
@@ -1543,13 +1546,13 @@ void treeWrite(node_t* node, node_t* parent, FILE *file) {
                 fprintf(file, ";(");
             }
             fprintf(file, "call(");
-            if (node->right) {
+            treeWrite(node->right, node, file);
+            fprintf(file, ")(");
+            if (node->left) {
                 fprintf(file, ";(");
-                treeWrite(node->right, node, file);
+                treeWrite(node->left, node, file);
                 fprintf(file, ")()");
             }
-            fprintf(file, ")(");
-            treeWrite(node->left, node, file);
             fprintf(file, ")()");
             if (!(IS_SYNTAX(parent) && parent->data.synt == SYNTAX_END)) {
                 fprintf(file, ")()");
@@ -1557,7 +1560,6 @@ void treeWrite(node_t* node, node_t* parent, FILE *file) {
             return;
         }
         case SYNTAX_DEF: {
-            size_t index = 0;
             for (size_t i = 0; i < STATIC_LEN(GLOBAL_FUNCS_TABLE); i++) {
                 if (GLOBAL_FUNCS_TABLE[i] == node) {
                     name_pair f = getStringVar(i);
@@ -1579,7 +1581,6 @@ void treeWrite(node_t* node, node_t* parent, FILE *file) {
         default: break; 
     }
     const char *s = getStringSyntax(node->data.synt);
-    if (!s) return;
     fprintf(file, "%s(", s);
     treeWrite(node->left, node, file);
     fprintf(file, ")(");
@@ -1731,4 +1732,94 @@ node_t *fixTree(node_t *node, node_t *parent) {
     node->right = fixTree(node->right, node);
 
     return node;
+}
+
+void generateCode(node_t *node, FILE *file) {
+    if (!node) return;
+
+    if (IS_CONST(node)) {
+        fprintf(file, "%lg", node->data.value);
+        return;
+    }
+    if (IS_VAR(node)) {
+        name_pair name = getStringVar(node->data.var);
+        fprintf(file, "%.*s", name.len, name.s);
+        return;
+    }
+
+    switch (node->data.synt) {
+        case SYNTAX_IF:
+        case SYNTAX_WHILE:
+            fprintf(file, "%s %s", getStringSyntaxAlco(node->data.synt), getStringSyntaxAlco(SYNTAX_LB));
+            generateCode(node->left, file);
+            fprintf(file, "%s %s\n", getStringSyntaxAlco(SYNTAX_RB), getStringSyntaxAlco(SYNTAX_FLB));
+            GLOBAL_SHIFT_WHEN_GENERATE_CODE++;
+            generateCode(node->right, file);
+            GLOBAL_SHIFT_WHEN_GENERATE_CODE--;
+            fprintf(file, "%s\n", getStringSyntaxAlco(SYNTAX_FRB));
+            return;
+        case SYNTAX_OUT:
+        case SYNTAX_IN:
+        case SYNTAX_RET:
+            fprintf(file, "%s ", getStringSyntaxAlco(node->data.synt));
+            generateCode(node->left, file);
+            return;
+        case SYNTAX_DEF: {
+            name_pair f = {};
+            for (size_t i = 0; i < STATIC_LEN(GLOBAL_FUNCS_TABLE); i++) {
+                if (GLOBAL_FUNCS_TABLE[i] == node) {
+                    f = getStringVar(i);
+                    break;
+                }
+            }
+            fprintf(file, "\n%s %.*s%s", getStringSyntaxAlco(SYNTAX_DEF), f.len, f.s, getStringSyntaxAlco(SYNTAX_LB));
+            generateCode(node->left, file);
+            fprintf(file, "%s %s\n", getStringSyntaxAlco(SYNTAX_RB), getStringSyntaxAlco(SYNTAX_FLB));
+            GLOBAL_SHIFT_WHEN_GENERATE_CODE++;
+            generateCode(node->right, file);
+            GLOBAL_SHIFT_WHEN_GENERATE_CODE--;
+            fprintf(file, "%s\n\n", getStringSyntaxAlco(SYNTAX_FRB));
+            return;
+        }
+        case SYNTAX_CALL: {
+            name_pair f = getStringVar(node->right->data.var);
+            fprintf(file, "%s %.*s%s", getStringSyntaxAlco(SYNTAX_CALL), f.len, f.s, getStringSyntaxAlco(SYNTAX_LB));
+            generateCode(node->left, file);
+            fprintf(file, "%s", getStringSyntaxAlco(SYNTAX_RB));
+            return;
+        }
+        case SYNTAX_ASIGN:
+            generateCode(node->left, file);
+            fprintf(file, " %s ", getStringSyntaxAlco(SYNTAX_ASIGN));
+            generateCode(node->right, file);
+            return;
+        case SYNTAX_END:
+            for (size_t i = 0; i < GLOBAL_SHIFT_WHEN_GENERATE_CODE; i++) {
+                fprintf(file, "    ");
+            }
+            generateCode(node->left, file);
+            fprintf(file, " %s\n", getStringSyntaxAlco(SYNTAX_END));
+            generateCode(node->right, file);
+            return;
+        case SYNTAX_COMMA:
+            generateCode(node->left, file);
+            fprintf(file, "%s ", getStringSyntaxAlco(SYNTAX_COMMA));
+            generateCode(node->right, file);
+            return;
+        case SYNTAX_VAR:
+            fprintf(file, "%s ", getStringSyntaxAlco(SYNTAX_VAR));
+            if (IS_VAR(node->left)) generateCode(node->left, file);
+            else                    generateCode(node->left->left, file);
+            return;
+        default:
+            fprintf(file, "%s", getStringSyntaxAlco(SYNTAX_LB));
+            generateCode(node->left, file);
+            fprintf(file, "%s", getStringSyntaxAlco(SYNTAX_RB));
+            fprintf(file, " %s ", getStringSyntaxAlco(node->data.synt));
+            fprintf(file, "%s", getStringSyntaxAlco(SYNTAX_LB));
+            generateCode(node->right, file);
+            fprintf(file, "%s", getStringSyntaxAlco(SYNTAX_RB));
+            return;
+    }
+
 }
